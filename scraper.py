@@ -13,8 +13,9 @@ from bs4 import BeautifulSoup
 SKS_LUNCH_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aylikmenu.php"
 SKS_DINNER_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aksammenu.php"
 KYK_URLS = [
+    "https://kykyemek.com/",
+    "https://kykyemek.com/ankara/",
     "https://kykyemek.net/ankara/",
-    "https://kykyemeklistesi.com/ankara/",
     "https://yurtmenu.net/ankara",
 ]
 
@@ -65,7 +66,6 @@ BREAKFAST_KEYWORDS = (
     "bal",
     "reçel",
     "recel",
-    "tahın",
     "tahin",
     "pekmez",
     "tereyağ",
@@ -79,6 +79,7 @@ BREAKFAST_KEYWORDS = (
     "omlet",
     "menemen",
     "helva",
+    "labne",
 )
 
 
@@ -275,181 +276,3 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     html = decode_html(raw_bytes)
     soup = BeautifulSoup(html, "html.parser")
     results: dict[str, list[str]] = {}
-    for table in soup.find_all("table"):
-        for tr in table.find_all("tr"):
-            cells = tr.find_all(["td", "th"])
-            if len(cells) < 2:
-                continue
-            first_text = cells[0].get_text(" ", strip=True)
-            iso_date = parse_date_anywhere(first_text, default_year)
-            if not iso_date:
-                continue
-            meals: list[str] = []
-            for cell in cells[1:]:
-                for line in clean_lines(cell.get_text("\n", strip=True)):
-                    if line not in meals:
-                        meals.append(line)
-            if meals:
-                results[iso_date] = meals
-    return results
-
-
-def is_noise_line(low: str) -> bool:
-    if re.fullmatch(
-        r"(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar)",
-        low,
-    ):
-        return True
-    if re.search(r"\b(kcal|kalori|ml\s*su|çeyrek\s*ekmek|ceyrek\s*ekmek)\b", low):
-        return True
-    if low in ("kahvaltı", "kahvalti", "kahvaltı menüsü", "akşam", "aksam", "akşam yemeği", "aksam yemegi"):
-        return True
-    return False
-
-
-def classify_card_meal(items: list[str]) -> str:
-    joined = " ".join(items).lower()
-    if re.search(r"\b(çorba|corba|pilav|makarna|kebap|kebabı|sote|yemeği|yemegi|cacık|cacik|hoşaf|hosaf|komposto)\b", joined):
-        # Kahvaltı anahtar kelimesi yoksa veya akşam yemeği tipik kalemleri ağırlıktaysa dinner
-        if not any(bk in joined for bk in ("yumurta", "peynir", "zeytin", "pişi", "pisi", "poğaça", "pogaca")):
-            return "dinner"
-    if any(bk in joined for bk in BREAKFAST_KEYWORDS):
-        return "breakfast"
-    return "dinner"
-
-
-def extract_kyk_card_items(block_text: str, default_year: int) -> list[str]:
-    lines = clean_lines(block_text)
-    items: list[str] = []
-    current_slot: str | None = None
-
-    for line in lines:
-        low = line.lower()
-        if parse_date_anywhere(line, default_year):
-            continue
-        if is_noise_line(low):
-            continue
-
-        if re.search(r"\b(kahvaltı|kahvalti|sabah|akşam|aksam)\b", low) and ":" in line:
-            label_part, after_part = line.split(":", 1)
-            current_slot = "breakfast" if re.search(r"\b(kahvaltı|kahvalti|sabah)\b", label_part.lower()) else "dinner"
-            if after_part.strip():
-                for part in re.split(r",|\+", after_part):
-                    piece = part.strip(" -•·")
-                    if piece and not is_noise_line(piece.lower()) and piece not in items:
-                        items.append(piece)
-            continue
-
-        if re.fullmatch(r"(kahvaltı|kahvalti|sabah)", low):
-            current_slot = "breakfast"
-            continue
-        if re.fullmatch(r"(akşam|aksam)", low):
-            current_slot = "dinner"
-            continue
-
-        _ = current_slot
-        if line not in items:
-            items.append(line)
-
-    return items
-
-
-def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
-    for url in KYK_URLS:
-        raw = fetch_bytes(url)
-        if not raw:
-            continue
-
-        html = decode_html(raw)
-        soup = BeautifulSoup(html, "html.parser")
-        parsed_days: dict[str, dict[str, list[str]]] = {}
-
-        candidates = soup.find_all(["article", "li", "tr", "div"])
-        for tag in candidates:
-            if len(tag.find_all(["article", "li", "tr"])) > 0:
-                continue
-            if tag.name == "div" and len(tag.find_all("div")) > 2:
-                continue
-
-            text = tag.get_text("\n", strip=True)
-            if len(text) < 20 or len(text) > 750:
-                continue
-
-            found_dates: list[str] = []
-            for ln in clean_lines(text):
-                d_iso = parse_date_anywhere(ln, default_year)
-                if d_iso and d_iso not in found_dates:
-                    found_dates.append(d_iso)
-
-            if len(found_dates) != 1:
-                continue
-
-            iso_date = found_dates[0]
-            items = extract_kyk_card_items(text, default_year)
-            if not items:
-                continue
-
-            slot = classify_card_meal(items)
-            day_entry = parsed_days.setdefault(iso_date, {"breakfast": [], "dinner": []})
-            if not day_entry[slot]:
-                day_entry[slot] = items
-
-        if len(parsed_days) >= 5:
-            sample_keys = sorted(parsed_days.keys())[:5]
-            print(f"[INFO] KYK parsed {len(parsed_days)} days from {url}. Sample dates: {sample_keys}")
-            return parsed_days
-
-    print("[WARN] KYK could not be parsed reliably from configured URLs.")
-    return {}
-
-
-def load_existing_data() -> dict:
-    if OUTPUT_PATH.exists():
-        try:
-            with OUTPUT_PATH.open("r", encoding="utf-8") as f:
-                return json.load(f)
-        except (json.JSONDecodeError, OSError):
-            pass
-    return {"updated_at": None, "days": {}}
-
-
-def main() -> None:
-    now_tr = datetime.now(timezone(timedelta(hours=3)))
-    default_year = now_tr.year
-
-    existing = load_existing_data()
-    days_map: dict[str, dict] = existing.get("days", {})
-
-    def ensure_day(d_str: str) -> dict:
-        if d_str not in days_map:
-            days_map[d_str] = {
-                "sks": {"lunch": [], "dinner": []},
-                "kyk": {"breakfast": [], "dinner": []},
-            }
-        days_map[d_str].setdefault("sks", {"lunch": [], "dinner": []})
-        days_map[d_str].setdefault("kyk", {"breakfast": [], "dinner": []})
-        return days_map[d_str]
-
-    lunch_raw = fetch_bytes(SKS_LUNCH_URL)
-    if lunch_raw:
-        lunch_map = parse_sks_source(lunch_raw, default_year, "SKS Lunch")
-        for d_str, items in lunch_map.items():
-            ensure_day(d_str)["sks"]["lunch"] = items
-
-    dinner_raw = fetch_bytes(SKS_DINNER_URL)
-    if dinner_raw:
-        dinner_map = parse_sks_source(dinner_raw, default_year, "SKS Dinner")
-        for d_str, items in dinner_map.items():
-            ensure_day(d_str)["sks"]["dinner"] = items
-
-    kyk_map = scrape_kyk(default_year)
-    for d_str, meals in kyk_map.items():
-        day_entry = ensure_day(d_str)
-        if meals["breakfast"]:
-            day_entry["kyk"]["breakfast"] = meals["breakfast"]
-        if meals["dinner"]:
-            day_entry["kyk"]["dinner"] = meals["dinner"]
-
-    sorted_days: dict[str, dict] = {}
-    for d_str in sorted(days_map.keys()):
-        entry = days_map[d_str]
