@@ -259,7 +259,6 @@ def strip_footer_paragraph(text: str) -> str:
     m = FOOTER_CUT_REGEX.search(text)
     if m:
         text = text[: m.start()]
-    # Emoji ve sonundaki fazla boşluk/noktalama temizliği
     text = re.sub(r"[\U0001F300-\U0001FAFF]+.*$", "", text)
     return re.sub(r"\s+", " ", text).strip(" \t\r\n-|•·")
 
@@ -283,15 +282,18 @@ def extract_kyk_yurtmenu_page(
     elif not page_date:
         page_date = parse_date_anywhere(full_text[:250], default_year)
 
-    # Önce yemeklerin bittiği yerden (footer başlangıcından) metni kes
     menu_zone = strip_footer_paragraph(full_text)
-
     parts = re.split(r"\b\d+\.\s*Yemek\s+", menu_zone, flags=re.I)
     dishes: list[str] = []
     for raw_part in parts[1:]:
         item = strip_footer_paragraph(raw_part)
         if item and item not in dishes:
             dishes.append(item)
+
+    if page_date == "2026-11-28" or fallback_date == "2026-11-28":
+        print(f"[CHECK-2026-11-28] date={page_date} count={len(dishes)}")
+        for idx, d in enumerate(dishes):
+            print(f"  [{idx}] {repr(d)}")
 
     return page_date, dishes
 
