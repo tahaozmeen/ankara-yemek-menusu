@@ -272,6 +272,7 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
 
     for line in lines:
         low = line.lower()
+
         if re.search(r"\b(kahvaltı|kahvalti|sabah)\b", low):
             current_meal = "breakfast"
             if ":" in line:
@@ -301,7 +302,20 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
             continue
         if parse_date_anywhere(line, default_year):
             continue
-        if re.search(r"\b(kcal|kal|ml su|çeyrek ekmek|ceyrek ekmek|yarın|bugün)\b", low):
+        if any(
+            noise in low
+            for noise in (
+                "kcal",
+                "kalori",
+                "ml su",
+                "çeyrek ekmek",
+                "ceyrek ekmek",
+                "kyk yemek",
+                "ankara",
+                "menüsü",
+                "menusu",
+            )
+        ):
             continue
 
         if current_meal == "breakfast" and line not in breakfast:
@@ -322,39 +336,38 @@ def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
         soup = BeautifulSoup(html, "html.parser")
         parsed_days: dict[str, dict[str, list[str]]] = {}
 
-        # Yaprak / küçük blok adaylarını önceliklendirerek farklı günlerin birbirine karışmasını önle
         candidates = soup.find_all(["article", "li", "tr", "div"])
-        for el in candidates:
-            if len(el.find_all(["article", "li", "tr"])) > 0:
+        for tag in candidates:
+            if len(tag.find_all(["article", "li", "tr"])) > 0:
                 continue
-            if el.name == "div" and len(el.find_all("div")) > 2:
-                continue
-
-            text = el.get_text("\n", strip=True)
-            if len(text) < 25 or len(text) > 750:
+            if tag.name == "div" and len(tag.find_all("div")) > 1:
                 continue
 
-            # Tek bir blokta birden fazla farklı tarihin bulunması kapsayıcının fazla büyük olduğunu gösterir
-            all_dates_in_block = set()
+            text = tag.get_text("\n", strip=True)
+            if len(text) < 20 or len(text) > 700:
+                continue
+
+            found_dates = []
             for ln in clean_lines(text):
-                dt_found = parse_date_anywhere(ln, default_year)
-                if dt_found:
-                    all_dates_in_block.add(dt_found)
-            if len(all_dates_in_block) > 1:
+                d_iso = parse_date_anywhere(ln, default_year)
+                if d_iso and d_iso not in found_dates:
+                    found_dates.append(d_iso)
+
+            if len(found_dates) != 1:
                 continue
 
-            iso_date = parse_date_anywhere(text, default_year)
-            if not iso_date:
-                continue
-
+            iso_date = found_dates[0]
             meals = extract_kyk_meals(text, default_year)
+
             if meals["breakfast"] or meals["dinner"]:
-                existing = parsed_days.get(iso_date, {"breakfast": [], "dinner": []})
-                for k in ("breakfast", "dinner"):
-                    for item in meals[k]:
-                        if item not in existing[k]:
-                            existing[k].append(item)
-                parsed_days[iso_date] = existing
+                existing = parsed_days.get(iso_date)
+                if not existing:
+                    parsed_days[iso_date] = meals
+                else:
+                    if not existing["breakfast"] and meals["breakfast"]:
+                        existing["breakfast"] = meals["breakfast"]
+                    if not existing["dinner"] and meals["dinner"]:
+                        existing["dinner"] = meals["dinner"]
 
         if len(parsed_days) >= 5:
             sample_keys = sorted(parsed_days.keys())[:5]
