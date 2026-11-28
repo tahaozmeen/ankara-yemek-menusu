@@ -290,11 +290,6 @@ def extract_kyk_yurtmenu_page(
         if item and item not in dishes:
             dishes.append(item)
 
-    if page_date == "2026-11-28" or fallback_date == "2026-11-28":
-        print(f"[CHECK-2026-11-28] date={page_date} count={len(dishes)}")
-        for idx, d in enumerate(dishes):
-            print(f"  [{idx}] {repr(d)}")
-
     return page_date, dishes
 
 
