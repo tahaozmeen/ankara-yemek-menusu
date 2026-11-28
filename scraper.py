@@ -240,6 +240,14 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     return {}
 
 
+POST_MENU_CUT_PATTERN = re.compile(
+    r"(?:\s+(?:Ankara\s+Ana\s+Menü|Diğer\s+öğünü\s+gör|Ana\s+Sayfa\s*/\s*Şehirler|"
+    r"Ankara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında|"
+    r"Bu\s+Menünün\s+Geçerli\s+Olduğu|KYK\s+Yemek)\b|[\U0001F300-\U0001FAFF])",
+    flags=re.I,
+)
+
+
 def extract_kyk_yurtmenu_page(
     html: str, default_year: int, fallback_date: str | None = None
 ) -> tuple[str | None, list[str]]:
@@ -259,25 +267,20 @@ def extract_kyk_yurtmenu_page(
     elif not page_date:
         page_date = parse_date_anywhere(full_text[:250], default_year)
 
-    # Sayfa altındaki açıklama/yurt listesi bloklarını son yemek maddesinden ayır
-    end_markers = (
-        r"\bAnkara\s+Ana\s+Menü\b",
-        r"\bDiğer\s+öğünü\s+gör\b",
-        r"\bAna\s+Sayfa\s*/\s*Şehirler\b",
-        r"\bAnkara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında\b",
-        r"\bBu\s+Menünün\s+Geçerli\s+Olduğu\b",
-        r"\bKYK\s+Yemek\b",
-    )
-    stop_regex = "|".join(end_markers)
-
     pattern = re.compile(
-        rf"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|(?:\s+(?:{stop_regex}))|\Z)",
+        r"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|"
+        r"(?:\s+(?:Ankara\s+Ana\s+Menü|Diğer\s+öğünü\s+gör|Ana\s+Sayfa\s*/\s*Şehirler|"
+        r"Ankara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında|"
+        r"Bu\s+Menünün\s+Geçerli\s+Olduğu|KYK\s+Yemek)\b)|[\U0001F300-\U0001FAFF]|\Z)",
         flags=re.I,
     )
     dishes: list[str] = []
     for match in pattern.finditer(full_text):
-        item = re.sub(r"\s+", " ", match.group(1)).strip(" \t\r\n-|•·")
-        item = re.split(rf"(?:\s+(?:{stop_regex}))", item, maxsplit=1, flags=re.I)[0].strip()
+        raw_item = match.group(1)
+        cut_match = POST_MENU_CUT_PATTERN.search(raw_item)
+        if cut_match:
+            raw_item = raw_item[: cut_match.start()]
+        item = re.sub(r"\s+", " ", raw_item).strip(" \t\r\n-|•·")
         if item and item not in dishes:
             dishes.append(item)
 
