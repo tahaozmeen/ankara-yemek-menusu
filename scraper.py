@@ -143,6 +143,23 @@ def extract_sks_meals_from_cells(meal_cells: list) -> list[str]:
     return meals
 
 
+def log_sks_diagnostics(soup: BeautifulSoup, label: str) -> None:
+    visible_text = " ".join(clean_lines(soup.get_text("\n", strip=True)))
+    print(f"[DIAG] {label} text sample: {visible_text[:350]}")
+
+    scripts = soup.find_all("script")
+    print(f"[DIAG] {label} script count: {len(scripts)}")
+    for idx, sc in enumerate(scripts):
+        src = sc.get("src")
+        body = (sc.string or sc.get_text() or "").strip()
+        if src:
+            print(f"[DIAG] {label} script[{idx}] src={src}")
+        elif body:
+            endpoints = re.findall(r"""['"]([^'"]*(?:\.php|menu|yemek|api|json)[^'"]*)['"]""", body, re.I)
+            snippet = re.sub(r"\s+", " ", body)[:220]
+            print(f"[DIAG] {label} script[{idx}] endpoints={endpoints[:8]} body={snippet}")
+
+
 def parse_sks_page(html: str, default_year: int, label: str) -> dict[str, list[str]]:
     soup = BeautifulSoup(html, "html.parser")
     results: dict[str, list[str]] = {}
@@ -173,7 +190,6 @@ def parse_sks_page(html: str, default_year: int, label: str) -> dict[str, list[s
             if meals:
                 results[iso_date] = meals
 
-    # Tablo bulunamazsa veya 0 gün çıkarsa blok/kart tabanlı yedek tarama yap
     if not results:
         candidates = soup.find_all(["article", "section", "tr", "li", "div"])
         for el in candidates:
@@ -196,6 +212,9 @@ def parse_sks_page(html: str, default_year: int, label: str) -> dict[str, list[s
                     lines.append(line)
             if lines:
                 results[iso_date] = lines
+
+    if not results:
+        log_sks_diagnostics(soup, label)
 
     sample_keys = sorted(results.keys())[:5]
     print(f"[INFO] {label}: parsed {len(results)} days. Sample dates: {sample_keys}")
