@@ -13,8 +13,8 @@ from bs4 import BeautifulSoup
 SKS_LUNCH_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aylikmenu.php"
 SKS_DINNER_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aksammenu.php"
 
-KYK_BREAKFAST_URL = "https://kykyurtmenu.com/ankara/kahvalti?date=2026-11-28"
-KYK_DINNER_URL = "https://kykyurtmenu.com/ankara/aksam"
+KYK_BREAKFAST_BASE_URL = "https://kykyurtmenu.com/ankara/kahvalti"
+KYK_DINNER_BASE_URL = "https://kykyurtmenu.com/ankara/aksam"
 
 OUTPUT_PATH = Path("docs/menu.json")
 EXCEL_EPOCH = datetime(1899, 12, 30)
@@ -240,17 +240,89 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     return {}
 
 
-def inspect_kyk_url(url: str, label: str) -> None:
-    raw = fetch_bytes(url)
-    if not raw:
-        print(f"[KYK-RAW] {label}: no bytes")
-        return
-    html = decode_html(raw)
+def clean_kyk_dish_name(raw_dish: str) -> str:
+    s = re.sub(r"\s+", " ", raw_dish).strip(" -•·/+,")
+    # Sondaki kalori veya sayı/slash dizilerini temizle (örn: "Haşlanmış Yumurta 70 kcal" veya "Mercimek 348 / 140 kcal")
+    s = re.sub(r"(?:\s+\d+(?:[.,]\d+)?\s*(?:/\s*\d+(?:[.,]\d+)?)*\s*)+kcal\b.*$", "", s, flags=re.I)
+    s = re.sub(r"\s+\d+(?:[.,]\d+)?\s*kcal\b.*$", "", s, flags=re.I)
+    s = re.sub(r"\s+\d+(?:[.,]\d+)?\s*(?:/\s*\d+(?:[.,]\d+)?)*\s*$", "", s)
+    return s.strip(" -•·/+,")
+
+
+def extract_kyk_yurtmenu_page(html: str, default_year: int, fallback_date: str | None = None) -> tuple[str | None, list[str]]:
     soup = BeautifulSoup(html, "html.parser")
-    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
-    scripts = len(soup.find_all("script"))
-    print(f"[KYK-RAW] {label}: scripts={scripts}, text_len={len(text)}")
-    print(f"[KYK-RAW] {label}: preview={text[:500]}")
+    full_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
+
+    page_date = fallback_date
+    # Başlık veya ilk kısımdaki tarihi yakala
+    title_match = re.search(
+        r"(?:Menüsü|Menusu)\s+(\d{1,2}\s+(?:ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)(?:\s+\d{4})?)",
+        full_text[:300],
+        flags=re.I,
+    )
+    if title_match:
+        parsed_title_date = parse_date_anywhere(title_match.group(1), default_year)
+        if parsed_title_date:
+            page_date = parsed_title_date
+    elif not page_date:
+        page_date = parse_date_anywhere(full_text[:250], default_year)
+
+    # "1. Yemek ...", "2. Yemek ..." kalıplarını sırayla çıkar
+    pattern = re.compile(
+        r"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|(?:\s+KYK\s+Yemek)|\Z)",
+        flags=re.I,
+    )
+    dishes: list[str] = []
+    for match in pattern.finditer(full_text):
+        raw_part = match.group(1)
+        # Alternatif yemekleri '/' ile ayrılmışsa ve ayrı satır/kalem olarak okunacaksa koru veya temizle
+        cleaned = clean_kyk_dish_name(raw_part)
+        if cleaned and len(cleaned) > 1 and cleaned.lower() not in ("kahvaltı", "akşam yemeği"):
+            if cleaned not in dishes:
+                dishes.append(cleaned)
+
+    return page_date, dishes
+
+
+def scrape_kyk_yurtmenu(now_tr: datetime, default_year: int) -> dict[str, dict[str, list[str]]]:
+    merged: dict[str, dict[str, list[str]]] = {}
+    target_dates = [
+        (now_tr + timedelta(days=offset)).strftime("%Y-%m-%d")
+        for offset in range(-1, 4)
+    ]
+
+    for d_str in target_dates:
+        b_url = f"{KYK_BREAKFAST_BASE_URL}?date={d_str}"
+        raw_b = fetch_bytes(b_url)
+        if raw_b:
+            dt_b, b_items = extract_kyk_yurtmenu_page(decode_html(raw_b), default_year, fallback_date=d_str)
+            target_b = dt_b or d_str
+            if b_items:
+                merged.setdefault(target_b, {"breakfast": [], "dinner": []})["breakfast"] = b_items
+
+        d_url = f"{KYK_DINNER_BASE_URL}?date={d_str}"
+        raw_d = fetch_bytes(d_url)
+        if raw_d:
+            dt_d, d_items = extract_kyk_yurtmenu_page(decode_html(raw_d), default_year, fallback_date=d_str)
+            target_d = dt_d or d_str
+            if d_items:
+                merged.setdefault(target_d, {"breakfast": [], "dinner": []})["dinner"] = d_items
+
+    # Varsayılan /aksam ve /kahvalti sayfalarını da kontrol et
+    raw_d_main = fetch_bytes(KYK_DINNER_BASE_URL)
+    if raw_d_main:
+        dt_dm, dm_items = extract_kyk_yurtmenu_page(decode_html(raw_d_main), default_year)
+        if dt_dm and dm_items and not merged.get(dt_dm, {}).get("dinner"):
+            merged.setdefault(dt_dm, {"breakfast": [], "dinner": []})["dinner"] = dm_items
+
+    raw_b_main = fetch_bytes(KYK_BREAKFAST_BASE_URL)
+    if raw_b_main:
+        dt_bm, bm_items = extract_kyk_yurtmenu_page(decode_html(raw_b_main), default_year)
+        if dt_bm and bm_items and not merged.get(dt_bm, {}).get("breakfast"):
+            merged.setdefault(dt_bm, {"breakfast": [], "dinner": []})["breakfast"] = bm_items
+
+    print(f"[INFO] KYK yurtmenu parsed {len(merged)} days. Dates: {sorted(merged.keys())}")
+    return merged
 
 
 def load_existing_data() -> dict:
@@ -292,8 +364,13 @@ def main() -> None:
         for d_str, items in dinner_map.items():
             ensure_day(d_str)["sks"]["dinner"] = items
 
-    inspect_kyk_url(KYK_BREAKFAST_URL, "BREAKFAST")
-    inspect_kyk_url(KYK_DINNER_URL, "DINNER")
+    kyk_map = scrape_kyk_yurtmenu(now_tr, default_year)
+    for d_str, meals in kyk_map.items():
+        day_entry = ensure_day(d_str)
+        if meals["breakfast"]:
+            day_entry["kyk"]["breakfast"] = meals["breakfast"]
+        if meals["dinner"]:
+            day_entry["kyk"]["dinner"] = meals["dinner"]
 
     sorted_days: dict[str, dict] = {}
     for d_str in sorted(days_map.keys()):
