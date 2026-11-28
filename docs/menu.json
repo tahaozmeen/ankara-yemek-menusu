@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T22:18:52.253404+03:00",
+  "updated_at": "2026-11-28T22:38:31.098780+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -877,20 +877,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Haşlanmış Yumurta / Peynirli Omlet",
-          "Helva",
-          "Zeytin",
-          "Krem Peynir",
-          "Marmelat / Tahin Pekmez",
-          "Ekmek",
-          "Çay"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ],
         "dinner": [
-          "Mercimek Çorbası ya da Tarhana Çorbası",
-          "Domates Soslu Karışık Kızartma ya da Kuru Fasulye Yemeği",
-          "Şehriyeli Pirinç Pilavı",
-          "Turşu",
-          "Trileçe"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ]
       }
     },
@@ -906,17 +902,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Pişi",
-          "Marmelat / Tahin Pekmez",
-          "Beyaz Peynir",
-          "Ekmek",
-          "Çay"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ],
         "dinner": [
-          "Mısır Çorbası ya da Ezogelin Çorbası",
-          "Köri Soslu Tavuk ya da Çiftlik Kebabı ya da Ratatuy",
-          "Bulgur Pilavı",
-          "Cacık"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ]
       }
     },
@@ -932,19 +927,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Simit",
-          "Çikolatalı Fındık Kreması / Reçel",
-          "Beyaz Peynir",
-          "Kaşar",
-          "Zeytin",
-          "Ekmek",
-          "Çay"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ],
         "dinner": [
-          "Mercimek Çorbası ya da Toyga Çorbası",
-          "Et Sote ya da Tavuk Kavurma + Haşlanmış Brokoli + Karnabahar + Havuç ya da Zeytinyağlı Havuçlu Kereviz Yemeği",
-          "Makarna (Seçenekli Soslu)",
-          "Revani"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ]
       }
     },
@@ -955,18 +947,76 @@
       },
       "kyk": {
         "breakfast": [
-          "Haşlanmış Yumurta / Peynirli Omlet",
-          "Sürülebilir Çikolata",
-          "Beyaz Peynir",
-          "Kaşar",
-          "Ekmek",
-          "Çay"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ],
         "dinner": [
-          "Ezogelin Çorbası ya da Brokoli Çorbası",
-          "Bezelye Yemeği ya da İnegöl Köfte + Piyaz ya da Tavuk Baget + Elma Dilim Patates",
-          "Pirinç Pilavı",
-          "Havuç Aysberg Salatası"
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ]
+      }
+    },
+    "2026-12-01": {
+      "sks": {
+        "lunch": [],
+        "dinner": []
+      },
+      "kyk": {
+        "breakfast": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ],
+        "dinner": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ]
+      }
+    },
+    "2026-12-02": {
+      "sks": {
+        "lunch": [],
+        "dinner": []
+      },
+      "kyk": {
+        "breakfast": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ],
+        "dinner": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ]
+      }
+    },
+    "2026-12-03": {
+      "sks": {
+        "lunch": [],
+        "dinner": []
+      },
+      "kyk": {
+        "breakfast": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
+        ],
+        "dinner": [
+          "←",
+          "KYK",
+          "Menüsü",
+          "Yemek Listesi"
         ]
       }
     },
