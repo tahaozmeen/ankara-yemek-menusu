@@ -1,5 +1,8 @@
+import io
 import json
 import re
+import xml.etree.ElementTree as ET
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -48,14 +51,12 @@ TURKISH_MONTHS = {
 }
 
 
-def fetch_html(url: str, timeout: int = 25) -> str | None:
+def fetch_bytes(url: str, timeout: int = 25) -> bytes | None:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=timeout)
         print(f"[HTTP] {url} -> status={resp.status_code}, bytes={len(resp.content)}")
         resp.raise_for_status()
-        if not resp.encoding or resp.encoding.lower() in ("iso-8859-1", "ascii"):
-            resp.encoding = resp.apparent_encoding or "utf-8"
-        return resp.text
+        return resp.content
     except requests.exceptions.SSLError as ssl_exc:
         print(f"[WARN] SSL error for {url}: {ssl_exc} -> retrying with verify=False")
         try:
@@ -63,15 +64,20 @@ def fetch_html(url: str, timeout: int = 25) -> str | None:
             resp = requests.get(url, headers=HEADERS, timeout=timeout, verify=False)
             print(f"[HTTP-NOSSL] {url} -> status={resp.status_code}, bytes={len(resp.content)}")
             resp.raise_for_status()
-            if not resp.encoding or resp.encoding.lower() in ("iso-8859-1", "ascii"):
-                resp.encoding = resp.apparent_encoding or "utf-8"
-            return resp.text
+            return resp.content
         except requests.RequestException as exc2:
             print(f"[WARN] Retry failed for {url}: {exc2}")
             return None
     except requests.RequestException as exc:
         print(f"[WARN] Fetch failed for {url}: {exc}")
         return None
+
+
+def decode_html(raw: bytes) -> str:
+    temp = requests.Response()
+    temp._content = raw
+    temp.encoding = temp.apparent_encoding or "utf-8"
+    return temp.text
 
 
 def clean_lines(text: str) -> list[str]:
@@ -85,9 +91,9 @@ def clean_lines(text: str) -> list[str]:
 
 
 def parse_excel_serial_date(raw: str) -> str | None:
-    m = re.search(r"\b(4\d{4}|5\d{4})\b", raw)
+    m = re.search(r"\b(4\d{4}|5\d{4})(?:\.\d+)?\b", raw.strip())
     if m:
-        serial = int(m.group(1))
+        serial = int(float(m.group(1)))
         dt = EXCEL_EPOCH + timedelta(days=serial)
         return dt.strftime("%Y-%m-%d")
     return None
@@ -130,94 +136,130 @@ def parse_date_anywhere(text: str, default_year: int) -> str | None:
     return None
 
 
-def extract_sks_meals_from_cells(meal_cells: list) -> list[str]:
-    meals: list[str] = []
-    for cell in meal_cells:
-        raw_text = cell.get_text("\n", strip=True)
-        for line in clean_lines(raw_text):
-            low = line.lower()
-            if re.fullmatch(r"\d+(?:[.,]\d+)?\s*(?:kcal|kal)?", low):
+def parse_xlsx_rows(raw_bytes: bytes, label: str) -> list[list[str]]:
+    rows_out: list[list[str]] = []
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        shared_strings: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            ss_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in ss_root.iter():
+                if si.tag.endswith("}si"):
+                    texts = [t.text or "" for t in si.iter() if t.tag.endswith("}t")]
+                    shared_strings.append("".join(texts))
+
+        sheet_names = [
+            name
+            for name in zf.namelist()
+            if name.startswith("xl/worksheets/sheet") and name.endswith(".xml")
+        ]
+        sheet_names.sort()
+        if not sheet_names:
+            print(f"[WARN] {label}: no worksheet XML found inside xlsx.")
+            return rows_out
+
+        sheet_root = ET.fromstring(zf.read(sheet_names[0]))
+        for row_el in sheet_root.iter():
+            if not row_el.tag.endswith("}row"):
                 continue
-            if line not in meals:
-                meals.append(line)
-    return meals
-
-
-def log_sks_diagnostics(soup: BeautifulSoup, label: str) -> None:
-    visible_text = " ".join(clean_lines(soup.get_text("\n", strip=True)))
-    print(f"[DIAG] {label} text sample: {visible_text[:350]}")
-
-    scripts = soup.find_all("script")
-    print(f"[DIAG] {label} script count: {len(scripts)}")
-    for idx, sc in enumerate(scripts):
-        src = sc.get("src")
-        body = (sc.string or sc.get_text() or "").strip()
-        if src:
-            print(f"[DIAG] {label} script[{idx}] src={src}")
-        elif body:
-            endpoints = re.findall(r"""['"]([^'"]*(?:\.php|menu|yemek|api|json)[^'"]*)['"]""", body, re.I)
-            snippet = re.sub(r"\s+", " ", body)[:220]
-            print(f"[DIAG] {label} script[{idx}] endpoints={endpoints[:8]} body={snippet}")
-
-
-def parse_sks_page(html: str, default_year: int, label: str) -> dict[str, list[str]]:
-    soup = BeautifulSoup(html, "html.parser")
-    results: dict[str, list[str]] = {}
-    tables = soup.find_all("table")
-    print(f"[DEBUG] {label}: found {len(tables)} <table> elements.")
-
-    for table in tables:
-        for row in table.find_all("tr"):
-            cells = row.find_all(["td", "th"])
-            if len(cells) < 2:
-                continue
-
-            iso_date = None
-            meal_cells = []
-
-            for idx, cell in enumerate(cells):
-                cell_text = cell.get_text(" ", strip=True)
-                found_date = parse_date_anywhere(cell_text, default_year)
-                if found_date:
-                    iso_date = found_date
-                    meal_cells = cells[idx + 1 :]
-                    break
-
-            if not iso_date:
-                continue
-
-            meals = extract_sks_meals_from_cells(meal_cells)
-            if meals:
-                results[iso_date] = meals
-
-    if not results:
-        candidates = soup.find_all(["article", "section", "tr", "li", "div"])
-        for el in candidates:
-            if el.name == "div" and len(el.find_all(["div", "article", "section"])) > 3:
-                continue
-            text = el.get_text("\n", strip=True)
-            if len(text) < 15 or len(text) > 1000:
-                continue
-            iso_date = parse_date_anywhere(text, default_year)
-            if not iso_date:
-                continue
-            lines = []
-            for line in clean_lines(text):
-                low = line.lower()
-                if parse_date_anywhere(line, default_year):
+            row_values: list[str] = []
+            for cell_el in row_el:
+                if not cell_el.tag.endswith("}c"):
                     continue
+                cell_type = cell_el.attrib.get("t", "")
+                val_text = ""
+
+                if cell_type == "s":
+                    v_el = next((c for c in cell_el if c.tag.endswith("}v")), None)
+                    if v_el is not None and v_el.text is not None:
+                        idx = int(v_el.text)
+                        if 0 <= idx < len(shared_strings):
+                            val_text = shared_strings[idx]
+                elif cell_type == "inlineStr":
+                    texts = [t.text or "" for t in cell_el.iter() if t.tag.endswith("}t")]
+                    val_text = "".join(texts)
+                else:
+                    v_el = next((c for c in cell_el if c.tag.endswith("}v")), None)
+                    if v_el is not None and v_el.text is not None:
+                        val_text = v_el.text
+
+                cleaned = re.sub(r"\s+", " ", (val_text or "")).strip()
+                if cleaned:
+                    row_values.append(cleaned)
+
+            if row_values:
+                rows_out.append(row_values)
+
+    print(f"[INFO] {label}: read {len(rows_out)} non-empty rows from xlsx.")
+    return rows_out
+
+
+def parse_sks_xlsx(raw_bytes: bytes, default_year: int, label: str) -> dict[str, list[str]]:
+    rows = parse_xlsx_rows(raw_bytes, label)
+    results: dict[str, list[str]] = {}
+
+    for row in rows:
+        iso_date = None
+        date_idx = -1
+        for idx, cell_val in enumerate(row):
+            found = parse_date_anywhere(cell_val, default_year)
+            if found:
+                iso_date = found
+                date_idx = idx
+                break
+
+        if not iso_date:
+            continue
+
+        meals: list[str] = []
+        for idx, cell_val in enumerate(row):
+            if idx == date_idx:
+                continue
+            for line in clean_lines(cell_val):
+                low = line.lower()
                 if re.fullmatch(r"\d+(?:[.,]\d+)?\s*(?:kcal|kal)?", low):
                     continue
-                if line not in lines:
-                    lines.append(line)
-            if lines:
-                results[iso_date] = lines
+                if re.fullmatch(
+                    r"(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar)",
+                    low,
+                ):
+                    continue
+                if line not in meals:
+                    meals.append(line)
 
-    if not results:
-        log_sks_diagnostics(soup, label)
+        if meals:
+            results[iso_date] = meals
 
     sample_keys = sorted(results.keys())[:5]
     print(f"[INFO] {label}: parsed {len(results)} days. Sample dates: {sample_keys}")
+    return results
+
+
+def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[str, list[str]]:
+    if raw_bytes.startswith(b"PK"):
+        try:
+            return parse_sks_xlsx(raw_bytes, default_year, label)
+        except (zipfile.BadZipFile, ET.ParseError) as exc:
+            print(f"[WARN] {label}: failed parsing xlsx ({exc}), falling back to HTML.")
+
+    html = decode_html(raw_bytes)
+    soup = BeautifulSoup(html, "html.parser")
+    results: dict[str, list[str]] = {}
+    for table in soup.find_all("table"):
+        for tr in table.find_all("tr"):
+            cells = tr.find_all(["td", "th"])
+            if len(cells) < 2:
+                continue
+            first_text = cells[0].get_text(" ", strip=True)
+            iso_date = parse_date_anywhere(first_text, default_year)
+            if not iso_date:
+                continue
+            meals: list[str] = []
+            for cell in cells[1:]:
+                for line in clean_lines(cell.get_text("\n", strip=True)):
+                    if line not in meals:
+                        meals.append(line)
+            if meals:
+                results[iso_date] = meals
     return results
 
 
@@ -269,10 +311,11 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
 
 def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
     for url in KYK_URLS:
-        html = fetch_html(url)
-        if not html:
+        raw = fetch_bytes(url)
+        if not raw:
             continue
 
+        html = decode_html(raw)
         soup = BeautifulSoup(html, "html.parser")
         parsed_days: dict[str, dict[str, list[str]]] = {}
 
@@ -334,15 +377,15 @@ def main() -> None:
         days_map[d_str].setdefault("kyk", {"breakfast": [], "dinner": []})
         return days_map[d_str]
 
-    lunch_html = fetch_html(SKS_LUNCH_URL)
-    if lunch_html:
-        lunch_map = parse_sks_page(lunch_html, default_year, "SKS Lunch")
+    lunch_raw = fetch_bytes(SKS_LUNCH_URL)
+    if lunch_raw:
+        lunch_map = parse_sks_source(lunch_raw, default_year, "SKS Lunch")
         for d_str, items in lunch_map.items():
             ensure_day(d_str)["sks"]["lunch"] = items
 
-    dinner_html = fetch_html(SKS_DINNER_URL)
-    if dinner_html:
-        dinner_map = parse_sks_page(dinner_html, default_year, "SKS Dinner")
+    dinner_raw = fetch_bytes(SKS_DINNER_URL)
+    if dinner_raw:
+        dinner_map = parse_sks_source(dinner_raw, default_year, "SKS Dinner")
         for d_str, items in dinner_map.items():
             ensure_day(d_str)["sks"]["dinner"] = items
 
