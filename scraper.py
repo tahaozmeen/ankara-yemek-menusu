@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 SKS_LUNCH_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aylikmenu.php"
 SKS_DINNER_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aksammenu.php"
 KYK_URLS = [
+    "https://kykyemeklistesi.com/ankara/",
     "https://kykyemek.net/ankara/",
     "https://yurtmenu.net/ankara",
 ]
@@ -271,7 +272,7 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
 
     for line in lines:
         low = line.lower()
-        if any(k in low for k in ("kahvaltı", "kahvalti", "sabah")):
+        if re.search(r"\b(kahvaltı|kahvalti|sabah)\b", low):
             current_meal = "breakfast"
             if ":" in line:
                 after = line.split(":", 1)[1].strip()
@@ -282,7 +283,7 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
                             breakfast.append(item)
             continue
 
-        if any(k in low for k in ("akşam", "aksam")):
+        if re.search(r"\b(akşam|aksam)\b", low):
             current_meal = "dinner"
             if ":" in line:
                 after = line.split(":", 1)[1].strip()
@@ -299,6 +300,8 @@ def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]
         ):
             continue
         if parse_date_anywhere(line, default_year):
+            continue
+        if re.search(r"\b(kcal|kal|ml su|çeyrek ekmek|ceyrek ekmek|yarın|bugün)\b", low):
             continue
 
         if current_meal == "breakfast" and line not in breakfast:
@@ -319,13 +322,25 @@ def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
         soup = BeautifulSoup(html, "html.parser")
         parsed_days: dict[str, dict[str, list[str]]] = {}
 
-        candidates = soup.find_all(["article", "section", "tr", "li", "div"])
+        # Yaprak / küçük blok adaylarını önceliklendirerek farklı günlerin birbirine karışmasını önle
+        candidates = soup.find_all(["article", "li", "tr", "div"])
         for el in candidates:
-            if el.name == "div" and len(el.find_all(["div", "article", "section"])) > 3:
+            if len(el.find_all(["article", "li", "tr"])) > 0:
+                continue
+            if el.name == "div" and len(el.find_all("div")) > 2:
                 continue
 
             text = el.get_text("\n", strip=True)
-            if len(text) < 20 or len(text) > 1000:
+            if len(text) < 25 or len(text) > 750:
+                continue
+
+            # Tek bir blokta birden fazla farklı tarihin bulunması kapsayıcının fazla büyük olduğunu gösterir
+            all_dates_in_block = set()
+            for ln in clean_lines(text):
+                dt_found = parse_date_anywhere(ln, default_year)
+                if dt_found:
+                    all_dates_in_block.add(dt_found)
+            if len(all_dates_in_block) > 1:
                 continue
 
             iso_date = parse_date_anywhere(text, default_year)
@@ -341,12 +356,12 @@ def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
                             existing[k].append(item)
                 parsed_days[iso_date] = existing
 
-        if parsed_days:
+        if len(parsed_days) >= 5:
             sample_keys = sorted(parsed_days.keys())[:5]
             print(f"[INFO] KYK parsed {len(parsed_days)} days from {url}. Sample dates: {sample_keys}")
             return parsed_days
 
-    print("[WARN] KYK could not be parsed from configured URLs.")
+    print("[WARN] KYK could not be parsed reliably from configured URLs.")
     return {}
 
 
