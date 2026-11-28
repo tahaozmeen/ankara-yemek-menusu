@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Ankara Kampüs & KYK Menü</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131c31;
+      --card-2: #19243f;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #16223d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn.primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .date-nav {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .date-center {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .date-main {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .date-sub {
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .date-picker {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: rgba(19, 28, 49, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .offset-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offset-badge {
+      color: var(--warn);
+      font-weight: 700;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tag-sks {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+    }
+
+    .tag-kyk {
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+    }
+
+    .meals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .meals-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .meal-card {
+      background: var(--card-2);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .meal-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .meal-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meal-list li {
+      font-size: 0.9rem;
+      line-height: 1.38;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .meal-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .status-bar {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Ankara Yemek Rehberi</h1>
+        <p id="updatedAtText">Veri yükleniyor...</p>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn primary" id="todayBtn" type="button">Bugün</button>
+        <button class="btn" id="refreshBtn" type="button" title="Yenile">↻</button>
+      </div>
+    </div>
+
+    <div class="date-nav">
+      <button class="btn" id="prevDayBtn" type="button">← Dün</button>
+      <div class="date-center" id="datePickerTrigger" title="Tarih seçmek için dokun">
+        <div class="date-main" id="selectedDateLabel">-</div>
+        <div class="date-sub" id="selectedWeekdayLabel">Tarih seçmek için dokun</div>
+        <input class="date-picker" id="dateInput" type="date" />
+      </div>
+      <button class="btn" id="nextDayBtn" type="button">Yarın →</button>
+    </div>
+
+    <div class="controls-row">
+      <span>KYK gün kaydırma:</span>
+      <div class="offset-box">
+        <button class="btn" id="kykMinusBtn" type="button">-1 gün</button>
+        <span class="offset-badge" id="kykOffsetLabel">0 gün</span>
+        <button class="btn" id="kykPlusBtn" type="button">+1 gün</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Ankara Üniversitesi (SKS)</div>
+        <span class="tag tag-sks">Öğlen & Akşam</span>
+      </div>
+      <div class="meals-grid">
+        <div class="meal-card">
+          <div class="meal-label">Öğle Yemeği</div>
+          <div id="sksLunchBox"></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-label">Akşam Yemeği</div>
+          <div id="sksDinnerBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Ankara KYK Yurtları</div>
+        <span class="tag tag-kyk" id="kykEffectiveDateTag">Sabah & Akşam</span>
+      </div>
+      <div class="meals-grid">
+        <div class="meal-card">
+          <div class="meal-label">Kahvaltı (Sabah)</div>
+          <div id="kykBreakfastBox"></div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-label">Akşam Yemeği</div>
+          <div id="kykDinnerBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-bar" id="statusBar">docs/menu.json bekleniyor</div>
+  </div>
+
+  <script>
+    const OFFSET_STORAGE_KEY = "ankara_kyk_day_offset";
+    let menuData = { days: {} };
+    let selectedDateStr = getTodayTurkeyStr();
+    let kykOffsetDays = Number(localStorage.getItem(OFFSET_STORAGE_KEY) || "0");
+    if (Number.isNaN(kykOffsetDays)) kykOffsetDays = 0;
+
+    function getTodayTurkeyStr() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === "year").value;
+      const m = parts.find(p => p.type === "month").value;
+      const d = parts.find(p => p.type === "day").value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      const yy = dt.getUTCFullYear();
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getUTCDate()).padStart(2, "0");
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dateText = new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(dt);
+      const weekdayText = new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "UTC",
+        weekday: "long"
+      }).format(dt);
+      return { dateText, weekdayText };
+    }
+
+    function renderMealList(containerEl, items) {
+      if (!Array.isArray(items) || items.length === 0) {
+        containerEl.innerHTML = `<p class="empty">Bu gün için menü verisi bulunamadı.</p>`;
+        return;
+      }
+      const ul = document.createElement("ul");
+      ul.className = "meal-list";
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      }
+      containerEl.innerHTML = "";
+      containerEl.appendChild(ul);
+    }
+
+    function render() {
+      const todayStr = getTodayTurkeyStr();
+      const { dateText, weekdayText } = formatDisplayDate(selectedDateStr);
+
+      document.getElementById("selectedDateLabel").textContent = dateText;
+      document.getElementById("selectedWeekdayLabel").textContent =
+        selectedDateStr === todayStr ? `${weekdayText} • Bugün` : weekdayText;
+      document.getElementById("dateInput").value = selectedDateStr;
+
+      const offsetText =
+        kykOffsetDays === 0 ? "0 gün" : kykOffsetDays > 0 ? `+${kykOffsetDays} gün` : `${kykOffsetDays} gün`;
+      document.getElementById("kykOffsetLabel").textContent = offsetText;
+
+      const kykDateStr = shiftDateStr(selectedDateStr, kykOffsetDays);
+      document.getElementById("kykEffectiveDateTag").textContent =
+        kykOffsetDays === 0 ? "Sabah & Akşam" : `Kaydırılmış: ${kykDateStr}`;
+
+      const sksDay = (menuData.days && menuData.days[selectedDateStr] && menuData.days[selectedDateStr].sks) || {};
+      const kykDay = (menuData.days && menuData.days[kykDateStr] && menuData.days[kykDateStr].kyk) || {};
+
+      renderMealList(document.getElementById("sksLunchBox"), sksDay.lunch);
+      renderMealList(document.getElementById("sksDinnerBox"), sksDay.dinner);
+      renderMealList(document.getElementById("kykBreakfastBox"), kykDay.breakfast);
+      renderMealList(document.getElementById("kykDinnerBox"), kykDay.dinner);
+
+      const totalDays = Object.keys(menuData.days || {}).length;
+      document.getElementById("statusBar").textContent = `Kayıtlı gün sayısı: ${totalDays}`;
+    }
+
+    async function loadMenu(forceNetwork = false) {
+      const statusBar = document.getElementById("statusBar");
+      statusBar.textContent = "Menü verisi güncelleniyor...";
+      try {
+        const url = forceNetwork ? `./menu.json?t=${Date.now()}` : "./menu.json";
+        const res = await fetch(url, { cache: forceNetwork ? "no-store" : "default" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        menuData = data && typeof data === "object" ? data : { days: {} };
+
+        if (data.updated_at) {
+          const dt = new Date(data.updated_at);
+          const formatted = new Intl.DateTimeFormat("tr-TR", {
+            timeZone: "Europe/Istanbul",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }).format(dt);
+          document.getElementById("updatedAtText").textContent = `Son güncelleme: ${formatted}`;
+        } else {
+          document.getElementById("updatedAtText").textContent = "Henüz ilk veri çekilmemiş";
+        }
+        render();
+      } catch (err) {
+        document.getElementById("updatedAtText").textContent = "Menü dosyası okunamadı";
+        statusBar.textContent = `Hata: ${err.message}`;
+        render();
+      }
+    }
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      selectedDateStr = shiftDateStr(selectedDateStr, -1);
+      render();
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      selectedDateStr = shiftDateStr(selectedDateStr, 1);
+      render();
+    });
+
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      selectedDateStr = getTodayTurkeyStr();
+      render();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadMenu(true);
+    });
+
+    document.getElementById("datePickerTrigger").addEventListener("click", () => {
+      const inp = document.getElementById("dateInput");
+      if (typeof inp.showPicker === "function") inp.showPicker();
+      else inp.click();
+    });
+
+    document.getElementById("dateInput").addEventListener("change", (e) => {
+      if (e.target.value) {
+        selectedDateStr = e.target.value;
+        render();
+      }
+    });
+
+    document.getElementById("kykMinusBtn").addEventListener("click", () => {
+      kykOffsetDays -= 1;
+      localStorage.setItem(OFFSET_STORAGE_KEY, String(kykOffsetDays));
+      render();
+    });
+
+    document.getElementById("kykPlusBtn").addEventListener("click", () => {
+      kykOffsetDays += 1;
+      localStorage.setItem(OFFSET_STORAGE_KEY, String(kykOffsetDays));
+      render();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    loadMenu(false);
+  </script>
+</body>
+</html>
