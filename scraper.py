@@ -259,13 +259,25 @@ def extract_kyk_yurtmenu_page(
     elif not page_date:
         page_date = parse_date_anywhere(full_text[:250], default_year)
 
+    # Sayfa altındaki açıklama/yurt listesi bloklarını son yemek maddesinden ayır
+    end_markers = (
+        r"\bAnkara\s+Ana\s+Menü\b",
+        r"\bDiğer\s+öğünü\s+gör\b",
+        r"\bAna\s+Sayfa\s*/\s*Şehirler\b",
+        r"\bAnkara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında\b",
+        r"\bBu\s+Menünün\s+Geçerli\s+Olduğu\b",
+        r"\bKYK\s+Yemek\b",
+    )
+    stop_regex = "|".join(end_markers)
+
     pattern = re.compile(
-        r"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|(?:\s+KYK\s+Yemek)|\Z)",
+        rf"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|(?:\s+(?:{stop_regex}))|\Z)",
         flags=re.I,
     )
     dishes: list[str] = []
     for match in pattern.finditer(full_text):
         item = re.sub(r"\s+", " ", match.group(1)).strip(" \t\r\n-|•·")
+        item = re.split(rf"(?:\s+(?:{stop_regex}))", item, maxsplit=1, flags=re.I)[0].strip()
         if item and item not in dishes:
             dishes.append(item)
 
@@ -362,8 +374,6 @@ def main() -> None:
             day_entry["kyk"]["breakfast"] = meals["breakfast"]
         if meals["dinner"]:
             day_entry["kyk"]["dinner"] = meals["dinner"]
-
-    print("[DEBUG-2026-11-28]", json.dumps(days_map.get("2026-11-28", {}).get("kyk"), ensure_ascii=False))
 
     sorted_days: dict[str, dict] = {}
     for d_str in sorted(days_map.keys()):
