@@ -13,8 +13,8 @@ from bs4 import BeautifulSoup
 SKS_LUNCH_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aylikmenu.php"
 SKS_DINNER_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aksammenu.php"
 
-KYK_BREAKFAST_BASE_URL = "https://kykyurtmenu.com/ankara/kahvalti"
-KYK_DINNER_BASE_URL = "https://kykyurtmenu.com/ankara/aksam"
+KYK_BREAKFAST_URL = "https://kykyurtmenu.com/ankara/kahvalti?date=2026-11-28"
+KYK_DINNER_URL = "https://kykyurtmenu.com/ankara/aksam"
 
 OUTPUT_PATH = Path("docs/menu.json")
 EXCEL_EPOCH = datetime(1899, 12, 30)
@@ -153,7 +153,6 @@ def parse_xlsx_rows(raw_bytes: bytes, label: str) -> list[list[str]]:
         ]
         sheet_names.sort()
         if not sheet_names:
-            print(f"[WARN] {label}: no worksheet XML found inside xlsx.")
             return rows_out
 
         sheet_root = ET.fromstring(zf.read(sheet_names[0]))
@@ -228,8 +227,7 @@ def parse_sks_xlsx(raw_bytes: bytes, default_year: int, label: str) -> dict[str,
         if meals:
             results[iso_date] = meals
 
-    sample_keys = sorted(results.keys())[:5]
-    print(f"[INFO] {label}: parsed {len(results)} days. Sample dates: {sample_keys}")
+    print(f"[INFO] {label}: parsed {len(results)} days.")
     return results
 
 
@@ -238,159 +236,21 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
         try:
             return parse_sks_xlsx(raw_bytes, default_year, label)
         except (zipfile.BadZipFile, ET.ParseError) as exc:
-            print(f"[WARN] {label}: failed parsing xlsx ({exc}), falling back to HTML.")
+            print(f"[WARN] {label}: failed parsing xlsx ({exc})")
+    return {}
 
-    html = decode_html(raw_bytes)
+
+def inspect_kyk_url(url: str, label: str) -> None:
+    raw = fetch_bytes(url)
+    if not raw:
+        print(f"[KYK-RAW] {label}: no bytes")
+        return
+    html = decode_html(raw)
     soup = BeautifulSoup(html, "html.parser")
-    results: dict[str, list[str]] = {}
-    for table in soup.find_all("table"):
-        for tr in table.find_all("tr"):
-            cells = tr.find_all(["td", "th"])
-            if len(cells) < 2:
-                continue
-            first_text = cells[0].get_text(" ", strip=True)
-            iso_date = parse_date_anywhere(first_text, default_year)
-            if not iso_date:
-                continue
-            meals: list[str] = []
-            for cell in cells[1:]:
-                for line in clean_lines(cell.get_text("\n", strip=True)):
-                    if line not in meals:
-                        meals.append(line)
-            if meals:
-                results[iso_date] = meals
-    return results
-
-
-def is_kyk_yurtmenu_noise(low: str) -> bool:
-    if re.fullmatch(
-        r"(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar)",
-        low,
-    ):
-        return True
-    if re.search(r"\b(kcal|kalori|ml\s*su|çeyrek\s*ekmek|ceyrek\s*ekmek)\b", low):
-        return True
-    if low in (
-        "kahvaltı",
-        "kahvalti",
-        "kahvaltı menüsü",
-        "kahvalti menusu",
-        "akşam",
-        "aksam",
-        "akşam yemeği",
-        "aksam yemegi",
-        "ankara",
-        "kyk yurt menüsü",
-        "kyk yurt menusu",
-    ):
-        return True
-    return False
-
-
-def extract_kyk_yurtmenu_items(text: str, default_year: int) -> list[str]:
-    items: list[str] = []
-    for line in clean_lines(text):
-        low = line.lower()
-        if parse_date_anywhere(line, default_year):
-            continue
-        if is_kyk_yurtmenu_noise(low):
-            continue
-        if ":" in line and re.search(r"\b(kahvaltı|kahvalti|akşam|aksam)\b", line.split(":", 1)[0].lower()):
-            after = line.split(":", 1)[1].strip()
-            if after:
-                for part in re.split(r",|\+", after):
-                    piece = part.strip(" -•·")
-                    if piece and not is_kyk_yurtmenu_noise(piece.lower()) and piece not in items:
-                        items.append(piece)
-            continue
-        if line not in items:
-            items.append(line)
-    return items
-
-
-def parse_kyk_yurtmenu_html(
-    html: str, default_year: int, fallback_date: str | None = None
-) -> dict[str, list[str]]:
-    soup = BeautifulSoup(html, "html.parser")
-    results: dict[str, list[str]] = {}
-
-    # Önce tarih içeren kart/blokları topla
-    candidates = soup.find_all(["article", "li", "tr", "div", "section"])
-    for tag in candidates:
-        if len(tag.find_all(["article", "li", "tr"])) > 0:
-            continue
-        if tag.name in ("div", "section") and len(tag.find_all(["div", "section"])) > 2:
-            continue
-
-        block_text = tag.get_text("\n", strip=True)
-        if len(block_text) < 12 or len(block_text) > 900:
-            continue
-
-        found_dates: list[str] = []
-        for ln in clean_lines(block_text):
-            d_iso = parse_date_anywhere(ln, default_year)
-            if d_iso and d_iso not in found_dates:
-                found_dates.append(d_iso)
-
-        if len(found_dates) == 1:
-            iso_date = found_dates[0]
-            items = extract_kyk_yurtmenu_items(block_text, default_year)
-            if items and iso_date not in results:
-                results[iso_date] = items
-
-    # Belirli bir ?date=YYYY-MM-DD sayfası istendiyse ve blokta tarih yazmıyorsa fallback_date ile eşleştir
-    if not results and fallback_date:
-        main_el = soup.find("main") or soup
-        items = extract_kyk_yurtmenu_items(main_el.get_text("\n", strip=True), default_year)
-        if items:
-            results[fallback_date] = items
-
-    return results
-
-
-def scrape_kyk_yurtmenu(
-    now_tr: datetime, default_year: int
-) -> dict[str, dict[str, list[str]]]:
-    merged: dict[str, dict[str, list[str]]] = {}
-    target_dates = [
-        (now_tr + timedelta(days=offset)).strftime("%Y-%m-%d")
-        for offset in range(-1, 6)
-    ]
-
-    def put_items(meal_key: str, day_map: dict[str, list[str]]) -> None:
-        for d_str, items in day_map.items():
-            if items:
-                merged.setdefault(d_str, {"breakfast": [], "dinner": []})[meal_key] = items
-
-    # Önce parametresiz sayfaları çek (çoklu gün listesi varsa hepsini alır)
-    raw_b = fetch_bytes(KYK_BREAKFAST_BASE_URL)
-    if raw_b:
-        put_items("breakfast", parse_kyk_yurtmenu_html(decode_html(raw_b), default_year))
-
-    raw_d = fetch_bytes(KYK_DINNER_BASE_URL)
-    if raw_d:
-        put_items("dinner", parse_kyk_yurtmenu_html(decode_html(raw_d), default_year))
-
-    # Ardından gün bazlı ?date=YYYY-MM-DD uçlarını kontrol et
-    for d_str in target_dates:
-        b_url = f"{KYK_BREAKFAST_BASE_URL}?date={d_str}"
-        raw_b_day = fetch_bytes(b_url)
-        if raw_b_day:
-            put_items(
-                "breakfast",
-                parse_kyk_yurtmenu_html(decode_html(raw_b_day), default_year, fallback_date=d_str),
-            )
-
-        d_url = f"{KYK_DINNER_BASE_URL}?date={d_str}"
-        raw_d_day = fetch_bytes(d_url)
-        if raw_d_day:
-            put_items(
-                "dinner",
-                parse_kyk_yurtmenu_html(decode_html(raw_d_day), default_year, fallback_date=d_str),
-            )
-
-    print(f"[INFO] KYK yurtmenu parsed {len(merged)} days. Dates: {sorted(merged.keys())}")
-    return merged
+    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
+    scripts = len(soup.find_all("script"))
+    print(f"[KYK-RAW] {label}: scripts={scripts}, text_len={len(text)}")
+    print(f"[KYK-RAW] {label}: preview={text[:500]}")
 
 
 def load_existing_data() -> dict:
@@ -432,13 +292,8 @@ def main() -> None:
         for d_str, items in dinner_map.items():
             ensure_day(d_str)["sks"]["dinner"] = items
 
-    kyk_map = scrape_kyk_yurtmenu(now_tr, default_year)
-    for d_str, meals in kyk_map.items():
-        day_entry = ensure_day(d_str)
-        if meals["breakfast"]:
-            day_entry["kyk"]["breakfast"] = meals["breakfast"]
-        if meals["dinner"]:
-            day_entry["kyk"]["dinner"] = meals["dinner"]
+    inspect_kyk_url(KYK_BREAKFAST_URL, "BREAKFAST")
+    inspect_kyk_url(KYK_DINNER_URL, "DINNER")
 
     sorted_days: dict[str, dict] = {}
     for d_str in sorted(days_map.keys()):
