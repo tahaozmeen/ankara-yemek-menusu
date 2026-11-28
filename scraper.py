@@ -363,6 +363,8 @@ def main() -> None:
         if meals["dinner"]:
             day_entry["kyk"]["dinner"] = meals["dinner"]
 
+    print("[DEBUG-2026-11-28]", json.dumps(days_map.get("2026-11-28", {}).get("kyk"), ensure_ascii=False))
+
     sorted_days: dict[str, dict] = {}
     for d_str in sorted(days_map.keys()):
         entry = days_map[d_str]
