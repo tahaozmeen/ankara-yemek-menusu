@@ -13,8 +13,8 @@ from bs4 import BeautifulSoup
 SKS_LUNCH_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aylikmenu.php"
 SKS_DINNER_URL = "https://sksbasvuru.ankara.edu.tr/kayit/moduller/yemeklistesi/aksammenu.php"
 KYK_URLS = [
-    "https://kykyemeklistesi.com/ankara/",
     "https://kykyemek.net/ankara/",
+    "https://kykyemeklistesi.com/ankara/",
     "https://yurtmenu.net/ankara",
 ]
 
@@ -50,6 +50,36 @@ TURKISH_MONTHS = {
     "aralık": 12,
     "aralik": 12,
 }
+
+BREAKFAST_KEYWORDS = (
+    "yumurta",
+    "peynir",
+    "zeytin",
+    "börek",
+    "borek",
+    "pişi",
+    "pisi",
+    "poğaça",
+    "pogaca",
+    "simit",
+    "bal",
+    "reçel",
+    "recel",
+    "tahın",
+    "tahin",
+    "pekmez",
+    "tereyağ",
+    "tereyag",
+    "süt",
+    "sut",
+    "çay",
+    "cay",
+    "patates kızartması",
+    "patates kizartmasi",
+    "omlet",
+    "menemen",
+    "helva",
+)
 
 
 def fetch_bytes(url: str, timeout: int = 25) -> bytes | None:
@@ -264,66 +294,64 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     return results
 
 
-def extract_kyk_meals(block_text: str, default_year: int) -> dict[str, list[str]]:
+def is_noise_line(low: str) -> bool:
+    if re.fullmatch(
+        r"(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar)",
+        low,
+    ):
+        return True
+    if re.search(r"\b(kcal|kalori|ml\s*su|çeyrek\s*ekmek|ceyrek\s*ekmek)\b", low):
+        return True
+    if low in ("kahvaltı", "kahvalti", "kahvaltı menüsü", "akşam", "aksam", "akşam yemeği", "aksam yemegi"):
+        return True
+    return False
+
+
+def classify_card_meal(items: list[str]) -> str:
+    joined = " ".join(items).lower()
+    if re.search(r"\b(çorba|corba|pilav|makarna|kebap|kebabı|sote|yemeği|yemegi|cacık|cacik|hoşaf|hosaf|komposto)\b", joined):
+        # Kahvaltı anahtar kelimesi yoksa veya akşam yemeği tipik kalemleri ağırlıktaysa dinner
+        if not any(bk in joined for bk in ("yumurta", "peynir", "zeytin", "pişi", "pisi", "poğaça", "pogaca")):
+            return "dinner"
+    if any(bk in joined for bk in BREAKFAST_KEYWORDS):
+        return "breakfast"
+    return "dinner"
+
+
+def extract_kyk_card_items(block_text: str, default_year: int) -> list[str]:
     lines = clean_lines(block_text)
-    breakfast: list[str] = []
-    dinner: list[str] = []
-    current_meal: str | None = None
+    items: list[str] = []
+    current_slot: str | None = None
 
     for line in lines:
         low = line.lower()
-
-        if re.search(r"\b(kahvaltı|kahvalti|sabah)\b", low):
-            current_meal = "breakfast"
-            if ":" in line:
-                after = line.split(":", 1)[1].strip()
-                if after:
-                    for part in re.split(r",|/|\+", after):
-                        item = part.strip(" -•·")
-                        if item and item not in breakfast:
-                            breakfast.append(item)
-            continue
-
-        if re.search(r"\b(akşam|aksam)\b", low):
-            current_meal = "dinner"
-            if ":" in line:
-                after = line.split(":", 1)[1].strip()
-                if after:
-                    for part in re.split(r",|/|\+", after):
-                        item = part.strip(" -•·")
-                        if item and item not in dinner:
-                            dinner.append(item)
-            continue
-
-        if re.fullmatch(
-            r"(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar)",
-            low,
-        ):
-            continue
         if parse_date_anywhere(line, default_year):
             continue
-        if any(
-            noise in low
-            for noise in (
-                "kcal",
-                "kalori",
-                "ml su",
-                "çeyrek ekmek",
-                "ceyrek ekmek",
-                "kyk yemek",
-                "ankara",
-                "menüsü",
-                "menusu",
-            )
-        ):
+        if is_noise_line(low):
             continue
 
-        if current_meal == "breakfast" and line not in breakfast:
-            breakfast.append(line)
-        elif current_meal == "dinner" and line not in dinner:
-            dinner.append(line)
+        if re.search(r"\b(kahvaltı|kahvalti|sabah|akşam|aksam)\b", low) and ":" in line:
+            label_part, after_part = line.split(":", 1)
+            current_slot = "breakfast" if re.search(r"\b(kahvaltı|kahvalti|sabah)\b", label_part.lower()) else "dinner"
+            if after_part.strip():
+                for part in re.split(r",|\+", after_part):
+                    piece = part.strip(" -•·")
+                    if piece and not is_noise_line(piece.lower()) and piece not in items:
+                        items.append(piece)
+            continue
 
-    return {"breakfast": breakfast, "dinner": dinner}
+        if re.fullmatch(r"(kahvaltı|kahvalti|sabah)", low):
+            current_slot = "breakfast"
+            continue
+        if re.fullmatch(r"(akşam|aksam)", low):
+            current_slot = "dinner"
+            continue
+
+        _ = current_slot
+        if line not in items:
+            items.append(line)
+
+    return items
 
 
 def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
@@ -340,14 +368,14 @@ def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
         for tag in candidates:
             if len(tag.find_all(["article", "li", "tr"])) > 0:
                 continue
-            if tag.name == "div" and len(tag.find_all("div")) > 1:
+            if tag.name == "div" and len(tag.find_all("div")) > 2:
                 continue
 
             text = tag.get_text("\n", strip=True)
-            if len(text) < 20 or len(text) > 700:
+            if len(text) < 20 or len(text) > 750:
                 continue
 
-            found_dates = []
+            found_dates: list[str] = []
             for ln in clean_lines(text):
                 d_iso = parse_date_anywhere(ln, default_year)
                 if d_iso and d_iso not in found_dates:
@@ -357,17 +385,14 @@ def scrape_kyk(default_year: int) -> dict[str, dict[str, list[str]]]:
                 continue
 
             iso_date = found_dates[0]
-            meals = extract_kyk_meals(text, default_year)
+            items = extract_kyk_card_items(text, default_year)
+            if not items:
+                continue
 
-            if meals["breakfast"] or meals["dinner"]:
-                existing = parsed_days.get(iso_date)
-                if not existing:
-                    parsed_days[iso_date] = meals
-                else:
-                    if not existing["breakfast"] and meals["breakfast"]:
-                        existing["breakfast"] = meals["breakfast"]
-                    if not existing["dinner"] and meals["dinner"]:
-                        existing["dinner"] = meals["dinner"]
+            slot = classify_card_meal(items)
+            day_entry = parsed_days.setdefault(iso_date, {"breakfast": [], "dinner": []})
+            if not day_entry[slot]:
+                day_entry[slot] = items
 
         if len(parsed_days) >= 5:
             sample_keys = sorted(parsed_days.keys())[:5]
@@ -428,27 +453,3 @@ def main() -> None:
     sorted_days: dict[str, dict] = {}
     for d_str in sorted(days_map.keys()):
         entry = days_map[d_str]
-        has_any = (
-            entry["sks"]["lunch"]
-            or entry["sks"]["dinner"]
-            or entry["kyk"]["breakfast"]
-            or entry["kyk"]["dinner"]
-        )
-        if has_any:
-            sorted_days[d_str] = entry
-
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "updated_at": now_tr.isoformat(),
-        "timezone": "Europe/Istanbul",
-        "days": sorted_days,
-    }
-
-    with OUTPUT_PATH.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    print(f"[SUCCESS] Wrote {len(sorted_days)} days to {OUTPUT_PATH}")
-
-
-if __name__ == "__main__":
-    main()
