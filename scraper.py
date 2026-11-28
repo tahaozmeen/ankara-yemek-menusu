@@ -49,6 +49,21 @@ TURKISH_MONTHS = {
     "aralik": 12,
 }
 
+FOOTER_CUT_REGEX = re.compile(
+    r"(?:"
+    r"Ankara\s+Ana\s+Menü|"
+    r"Diğer\s+öğünü\s+gör|"
+    r"Ana\s+Sayfa\s*/\s*Şehirler|"
+    r"Menüsü\s+Hakkında|"
+    r"Yemeği\s+Menüsü\s+Hakkında|"
+    r"Bu\s+Menünün\s+Geçerli\s+Olduğu|"
+    r"Tahsin\s+Banguoğlu|"
+    r"Tüm\s+öğünler\s+ve\s+detaylar|"
+    r"Diyetisyenler\s+tarafından"
+    r")",
+    flags=re.I,
+)
+
 
 def fetch_bytes(url: str, timeout: int = 25) -> bytes | None:
     try:
@@ -240,12 +255,13 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     return {}
 
 
-POST_MENU_CUT_PATTERN = re.compile(
-    r"(?:\s+(?:Ankara\s+Ana\s+Menü|Diğer\s+öğünü\s+gör|Ana\s+Sayfa\s*/\s*Şehirler|"
-    r"Ankara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında|"
-    r"Bu\s+Menünün\s+Geçerli\s+Olduğu|KYK\s+Yemek)\b|[\U0001F300-\U0001FAFF])",
-    flags=re.I,
-)
+def strip_footer_paragraph(text: str) -> str:
+    m = FOOTER_CUT_REGEX.search(text)
+    if m:
+        text = text[: m.start()]
+    # Emoji ve sonundaki fazla boşluk/noktalama temizliği
+    text = re.sub(r"[\U0001F300-\U0001FAFF]+.*$", "", text)
+    return re.sub(r"\s+", " ", text).strip(" \t\r\n-|•·")
 
 
 def extract_kyk_yurtmenu_page(
@@ -267,20 +283,13 @@ def extract_kyk_yurtmenu_page(
     elif not page_date:
         page_date = parse_date_anywhere(full_text[:250], default_year)
 
-    pattern = re.compile(
-        r"\b\d+\.\s*Yemek\s+(.+?)(?=(?:\s+\d+\.\s*Yemek\b)|"
-        r"(?:\s+(?:Ankara\s+Ana\s+Menü|Diğer\s+öğünü\s+gör|Ana\s+Sayfa\s*/\s*Şehirler|"
-        r"Ankara\s+KYK\s+(?:Kahvaltı|Akşam\s+Yemeği)\s+Menüsü\s+Hakkında|"
-        r"Bu\s+Menünün\s+Geçerli\s+Olduğu|KYK\s+Yemek)\b)|[\U0001F300-\U0001FAFF]|\Z)",
-        flags=re.I,
-    )
+    # Önce yemeklerin bittiği yerden (footer başlangıcından) metni kes
+    menu_zone = strip_footer_paragraph(full_text)
+
+    parts = re.split(r"\b\d+\.\s*Yemek\s+", menu_zone, flags=re.I)
     dishes: list[str] = []
-    for match in pattern.finditer(full_text):
-        raw_item = match.group(1)
-        cut_match = POST_MENU_CUT_PATTERN.search(raw_item)
-        if cut_match:
-            raw_item = raw_item[: cut_match.start()]
-        item = re.sub(r"\s+", " ", raw_item).strip(" \t\r\n-|•·")
+    for raw_part in parts[1:]:
+        item = strip_footer_paragraph(raw_part)
         if item and item not in dishes:
             dishes.append(item)
 
