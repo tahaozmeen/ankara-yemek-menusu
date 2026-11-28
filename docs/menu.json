@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T22:43:38.835923+03:00",
+  "updated_at": "2026-11-28T22:49:01.533537+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -877,16 +877,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Sade Omlet",
+          "Patates Kroket",
+          "Pankek + Bal",
+          "Beyaz Peynir"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Domates",
+          "Etsiz Kuru Fasulye Yemeği",
+          "Tereyağlı Şehriyeli Pirinç Pilavı",
+          "Havuç Tarator"
         ]
       }
     },
@@ -902,16 +902,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Haşlanmış Yumurta",
+          "Patates Kızartması",
+          "Peynirli",
+          "Labne Peynir"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Mercimek",
+          "Tas Kebabı 378",
+          "Arpa Şehriye Pilavı",
+          "Yoğurt"
         ]
       }
     },
@@ -927,16 +927,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Menemen",
+          "Mücver",
+          "Sosisli Milföy Börek",
+          "Beyaz Peynir"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Tarhana",
+          "Çıtır Tavuk Burger 600",
+          "Patates Kızartması",
+          "Ayran"
         ]
       }
     },
@@ -947,16 +947,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Haşlanmış Yumurta",
+          "Patates Salatası",
+          "Sade Poğaça",
+          "Kaşar Peynir"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Şehriye",
+          "Kaşarlı Izgara Köfte 334",
+          "Tereyağlı Garnitürlü Pirinç Pilavı",
+          "Portakallı Revani"
         ]
       }
     },
@@ -967,16 +967,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Peynirli Omlet",
+          "Domates Soslu Biber Kızartma",
+          "Sade Poğaça",
+          "Labne Peynir"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Tarhana",
+          "Körili Soslu Tavuk + Elma Dilim Patates",
+          "Tereyağlı Makarna",
+          "Yeşil Salata"
         ]
       }
     },
