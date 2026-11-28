@@ -240,18 +240,6 @@ def parse_sks_source(raw_bytes: bytes, default_year: int, label: str) -> dict[st
     return {}
 
 
-def clean_kyk_dish_name(raw_dish: str) -> str:
-    s = re.sub(r"\s+", " ", raw_dish).strip()
-    # Sadece "123 kcal" veya "123 / 456 kcal" kalıplarını kaldır
-    s = re.sub(r"\b\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)*\s*kcal\b", "", s, flags=re.I)
-    # Baştaki veya sondaki tek başına kalmış sayıları/slash'ları temizle
-    s = re.sub(r"^\s*\d+(?:[.,]\d+)?\s*(?:/\s*\d+(?:[.,]\d+)?)*\s*", "", s)
-    s = re.sub(r"\s+\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?)*\s*$", "", s)
-    s = re.sub(r"\s+", " ", s).strip(" \t\r\n-•·")
-    s = re.sub(r"^\s*/\s*|\s*/\s*$", "", s).strip()
-    return s
-
-
 def extract_kyk_yurtmenu_page(
     html: str, default_year: int, fallback_date: str | None = None
 ) -> tuple[str | None, list[str]]:
@@ -277,13 +265,10 @@ def extract_kyk_yurtmenu_page(
     )
     dishes: list[str] = []
     for match in pattern.finditer(full_text):
-        raw_match = match.group(1)
-        cleaned = clean_kyk_dish_name(raw_match)
-        if cleaned and len(cleaned) > 1 and cleaned.lower() not in ("kahvaltı", "akşam yemeği"):
-            if cleaned not in dishes:
-                dishes.append(cleaned)
+        item = re.sub(r"\s+", " ", match.group(1)).strip(" \t\r\n-|•·")
+        if item and item not in dishes:
+            dishes.append(item)
 
-    print(f"[KYK-PARSED] date={page_date}, dishes={dishes}")
     return page_date, dishes
 
 
