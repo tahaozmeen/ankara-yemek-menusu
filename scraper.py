@@ -303,4 +303,110 @@ def scrape_kyk_yurtmenu(now_tr: datetime, default_year: int) -> dict[str, dict[s
         b_url = f"{KYK_BREAKFAST_BASE_URL}?date={d_str}"
         raw_b = fetch_bytes(b_url)
         if raw_b:
-            dt_b, b_items = extract_kyk_yurtmenu_page(decode_html(raw_b), default_year, fallback_date=
+            dt_b, b_items = extract_kyk_yurtmenu_page(
+                decode_html(raw_b), default_year, fallback_date=d_str
+            )
+            target_b = dt_b or d_str
+            if b_items:
+                merged.setdefault(target_b, {"breakfast": [], "dinner": []})["breakfast"] = b_items
+
+        d_url = f"{KYK_DINNER_BASE_URL}?date={d_str}"
+        raw_d = fetch_bytes(d_url)
+        if raw_d:
+            dt_d, d_items = extract_kyk_yurtmenu_page(
+                decode_html(raw_d), default_year, fallback_date=d_str
+            )
+            target_d = dt_d or d_str
+            if d_items:
+                merged.setdefault(target_d, {"breakfast": [], "dinner": []})["dinner"] = d_items
+
+    raw_d_main = fetch_bytes(KYK_DINNER_BASE_URL)
+    if raw_d_main:
+        dt_dm, dm_items = extract_kyk_yurtmenu_page(decode_html(raw_d_main), default_year)
+        if dt_dm and dm_items and not merged.get(dt_dm, {}).get("dinner"):
+            merged.setdefault(dt_dm, {"breakfast": [], "dinner": []})["dinner"] = dm_items
+
+    raw_b_main = fetch_bytes(KYK_BREAKFAST_BASE_URL)
+    if raw_b_main:
+        dt_bm, bm_items = extract_kyk_yurtmenu_page(decode_html(raw_b_main), default_year)
+        if dt_bm and bm_items and not merged.get(dt_bm, {}).get("breakfast"):
+            merged.setdefault(dt_bm, {"breakfast": [], "dinner": []})["breakfast"] = bm_items
+
+    print(f"[INFO] KYK yurtmenu parsed {len(merged)} days. Dates: {sorted(merged.keys())}")
+    return merged
+
+
+def load_existing_data() -> dict:
+    if OUTPUT_PATH.exists():
+        try:
+            with OUTPUT_PATH.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            pass
+    return {"updated_at": None, "days": {}}
+
+
+def main() -> None:
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    default_year = now_tr.year
+
+    existing = load_existing_data()
+    days_map: dict[str, dict] = existing.get("days", {})
+
+    def ensure_day(d_str: str) -> dict:
+        if d_str not in days_map:
+            days_map[d_str] = {
+                "sks": {"lunch": [], "dinner": []},
+                "kyk": {"breakfast": [], "dinner": []},
+            }
+        days_map[d_str].setdefault("sks", {"lunch": [], "dinner": []})
+        days_map[d_str].setdefault("kyk", {"breakfast": [], "dinner": []})
+        return days_map[d_str]
+
+    lunch_raw = fetch_bytes(SKS_LUNCH_URL)
+    if lunch_raw:
+        lunch_map = parse_sks_source(lunch_raw, default_year, "SKS Lunch")
+        for d_str, items in lunch_map.items():
+            ensure_day(d_str)["sks"]["lunch"] = items
+
+    dinner_raw = fetch_bytes(SKS_DINNER_URL)
+    if dinner_raw:
+        dinner_map = parse_sks_source(dinner_raw, default_year, "SKS Dinner")
+        for d_str, items in dinner_map.items():
+            ensure_day(d_str)["sks"]["dinner"] = items
+
+    kyk_map = scrape_kyk_yurtmenu(now_tr, default_year)
+    for d_str, meals in kyk_map.items():
+        day_entry = ensure_day(d_str)
+        if meals["breakfast"]:
+            day_entry["kyk"]["breakfast"] = meals["breakfast"]
+        if meals["dinner"]:
+            day_entry["kyk"]["dinner"] = meals["dinner"]
+
+    sorted_days: dict[str, dict] = {}
+    for d_str in sorted(days_map.keys()):
+        entry = days_map[d_str]
+        has_any = (
+            entry["sks"]["lunch"]
+            or entry["sks"]["dinner"]
+            or entry["kyk"]["breakfast"]
+            or entry["kyk"]["dinner"]
+        )
+        if has_any:
+            sorted_days[d_str] = entry
+
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "updated_at": now_tr.isoformat(),
+        "timezone": "Europe/Istanbul",
+        "days": sorted_days,
+    }
+
+    with OUTPUT_PATH.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    print(f"[SUCCESS] Wrote {len(sorted_days)} days to {OUTPUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
