@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T23:23:46.631749+03:00",
+  "updated_at": "2026-11-29T07:56:46.904967+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -987,16 +987,16 @@
       },
       "kyk": {
         "breakfast": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Peynirli Omlet 205 kcal",
+          "Domates Soslu Biber Kızartma 200 kcal",
+          "Sade Poğaça 292 kcal",
+          "Labne Peynir 38 kcal"
         ],
         "dinner": [
-          "←",
-          "KYK",
-          "Menüsü",
-          "Yemek Listesi"
+          "Tarhana 170 / 118 kcal Yayla Çorba",
+          "Körili Soslu Tavuk + Elma Dilim Patates 362 / 200 kcal Kaşarlı Karnabahar Graten",
+          "Tereyağlı Makarna 350 kcal",
+          "Yeşil Salata 60 kcal"
         ]
       }
     },
