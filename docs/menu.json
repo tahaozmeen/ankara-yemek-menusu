@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T09:00:20.999759+03:00",
+  "updated_at": "2026-12-02T08:58:25.053139+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -962,8 +962,19 @@
     },
     "2026-12-01": {
       "sks": {
-        "lunch": [],
-        "dinner": []
+        "lunch": [
+          "YAYLA ÇORBA (168 kkal)",
+          "HAMBURGER/TURŞU (525 kkal)",
+          "PATATES KROKET/KETÇAP-MAYONEZ (476 kkal)",
+          "MEYVE (80 kkal)",
+          "1249 KKAL"
+        ],
+        "dinner": [
+          "DÜĞÜRCÜK ÇORBA",
+          "İZMİR KÖFTE",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI",
+          "HAVUÇ TARATOR"
+        ]
       },
       "kyk": {
         "breakfast": [
@@ -982,8 +993,19 @@
     },
     "2026-12-02": {
       "sks": {
-        "lunch": [],
-        "dinner": []
+        "lunch": [
+          "BEYPAZARI TARHANA ÇORBA (176 kkal)",
+          "ISPANAK YATAĞINDA TAVUK (533 kkal)",
+          "NOHUTLU PİRİNÇ PİLAVI (435 kkal)",
+          "RED VELVET (365 kkal)",
+          "1509 KKAL"
+        ],
+        "dinner": [
+          "YOĞURT ÇORBA",
+          "KIYMALI FIRIN PATATES",
+          "KUSKUS PİLAVI",
+          "ÇİKOLATALI BROWNİE"
+        ]
       },
       "kyk": {
         "breakfast": [
@@ -1002,8 +1024,19 @@
     },
     "2026-12-03": {
       "sks": {
-        "lunch": [],
-        "dinner": []
+        "lunch": [
+          "KIRMIZI MERCİMEK ÇORBA (204 kkal)",
+          "ANKARA TAVA (718 kkal)",
+          "MENEKŞE SALATA (84 kkal)",
+          "AYRAN (60 kkal)",
+          "1066 KKAL"
+        ],
+        "dinner": [
+          "EZOGELİN ÇORBA",
+          "SOSLU SEBZELİ TAVUK",
+          "SOSLU MAKARNA",
+          "HAYDARİ"
+        ]
       },
       "kyk": {
         "breakfast": [
@@ -1022,8 +1055,19 @@
     },
     "2026-12-04": {
       "sks": {
-        "lunch": [],
-        "dinner": []
+        "lunch": [
+          "YEŞİL MERCİMEK ÇORBA (200 kkal)",
+          "BARBEKÜ SOSLU TAVUK (601 kkal)",
+          "SOSLU MAKARNA (456 kkal)",
+          "HAVUÇ TARATOR (187 kkal)",
+          "1444 KKAL"
+        ],
+        "dinner": [
+          "MANTAR ÇORBA",
+          "ETLİ NOHUT",
+          "SADE PİRİNÇ PİLAVI/TURŞU",
+          "KAKAOLU PUDİNG"
+        ]
       },
       "kyk": {
         "breakfast": [
@@ -1040,10 +1084,508 @@
         ]
       }
     },
-    "2026-12-30": {
+    "2026-12-05": {
       "sks": {
         "lunch": [],
+        "dinner": [
+          "FESLEĞENLİ DOMATES ÇORBA",
+          "IZGARA TAVUK BİFTEK/PATATES GARNİTÜR",
+          "SOSLU SPAGETTİ",
+          "MENEKŞE SALATA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [
+          "Peynirli Omlet 205 kcal",
+          "Peynirli 450 / 300 kcal Ispanaklı Börek",
+          "Karışık Kızartma 300 kcal",
+          "Labne Peynir 38 kcal"
+        ],
+        "dinner": [
+          "Mercimek Çorbası 140 / 112 kcal Kremalı Sebze Çorba",
+          "Ankara Tava 360 / 340 kcal Karışık Dolma + Yoğurt",
+          "Barbunya Pilaki 180 kcal",
+          "Hoşaf-Komposto 150 kcal"
+        ]
+      }
+    },
+    "2026-12-06": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "KIRMIZI MERCİMEK ÇORBA",
+          "MECİDİYE KÖFTE",
+          "SU BÖREĞİ",
+          "MEYVE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
         "dinner": []
+      }
+    },
+    "2026-12-07": {
+      "sks": {
+        "lunch": [
+          "ALACA ÇORBA (194 kkal)",
+          "PİLAV ÜSTÜ ET DÖNER (500 kkal)",
+          "MENEKŞE SALATA (84 kkal)",
+          "AYRAN (60 kkal)",
+          "838 KKAL"
+        ],
+        "dinner": [
+          "SEBZE ÇORBA",
+          "ETLİ KURU FASULYE",
+          "SADE PİRİNÇ PİLAVI/TURŞU",
+          "TULUMBA TATLI"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-08": {
+      "sks": {
+        "lunch": [
+          "MAHLUTA ÇORBA (204 kkal)",
+          "TAVUK SOTE (480 kkal)",
+          "SOSLU MAKARNA (456 kkal)",
+          "COLESLAW (107 kkal)",
+          "1207 KKAL"
+        ],
+        "dinner": [
+          "YEŞİL MERCİMEK ÇORBA",
+          "SAHAN KÖFTE",
+          "BULGUR PİLAVI",
+          "AYRAN"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-09": {
+      "sks": {
+        "lunch": [
+          "MANTAR ÇORBA (136 kkal)",
+          "ETLİ NOHUT (422 kkal)",
+          "BULGUR PİLAVI/TURŞU (378 kkal)",
+          "BEYPAZARI BAKLAVASI 420 kkal)",
+          "1356 KKAL"
+        ],
+        "dinner": [
+          "YAYLA ÇORBA",
+          "KAJUN BAHARATLI TAVUK/KETÇAP-MAYONEZ",
+          "SOSLU MAKARNA",
+          "MENEKŞE SALATA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-10": {
+      "sks": {
+        "lunch": [
+          "KIRMIZI MERCİMEK ÇORBA (204 kkal)",
+          "TAVUKLU ÇÖKERTME KEBAP (969 kkal)",
+          "ISPANAKLI GÜL BÖREĞİ (333 kkal)",
+          "MEYVE (80 kkal)",
+          "1586 KKAL"
+        ],
+        "dinner": [
+          "EZOGELİN ÇORBA",
+          "İSKENDER KEBAP",
+          "SEBZE BUKETİ",
+          "ÜZÜMLÜ KEŞKÜL"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-11": {
+      "sks": {
+        "lunch": [
+          "EZOGELİN ÇORBA (262 kkal)",
+          "SOSLU KÖFTE/SEBZE GARNİTÜR (462 kkal)",
+          "SOSLU SPAGETTİ (456 kkal)",
+          "FINDIKLI KEŞKÜL (358 kkal)",
+          "1538 KKAL"
+        ],
+        "dinner": [
+          "ŞEHRİYE ÇORBA",
+          "PİLAV ÜSTÜ TAVUK DÖNER",
+          "MENEKŞE SALATA",
+          "AYRAN"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-12": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "TOYGA ÇORBA",
+          "ETLİ PATATES",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI",
+          "MEYVE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-13": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "TARHANA ÇORBA",
+          "MİSKET KÖFTELİ BEZELYE",
+          "ARPA ŞEHRİYE PİLAVI",
+          "YOĞURT"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-14": {
+      "sks": {
+        "lunch": [
+          "DOMATES ÇORBA (248 kkal)",
+          "TAVUK TALEKS (656 kkal)",
+          "CEVİZLİ ERİŞTE (412 kkal)",
+          "MENEKŞE SALATA (84 kkal)",
+          "1400 KKAL"
+        ],
+        "dinner": [
+          "KÖYLÜM ÇORBA",
+          "ET TANTUNİ/LAVAŞ/TURŞU",
+          "SEBZE GRATEN",
+          "MEYVE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-15": {
+      "sks": {
+        "lunch": [
+          "AKYURT TUTMAÇ AŞI ÇORBA (206 kkal)",
+          "MİTİT KÖFTELİ BEZELYE (376 kkal)",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI (435 kkal)",
+          "TİRAMİSU (268 kkal)",
+          "1285 KKAL"
+        ],
+        "dinner": [
+          "DÜĞÜRCÜK ÇORBA",
+          "TAVUK SOTE",
+          "CEVİZLİ ERİŞTE",
+          "MISIRLI AYSBERG SALATA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-16": {
+      "sks": {
+        "lunch": [
+          "KIRMIZI MERCİMEK ÇORBA (204 kkal)",
+          "PİLAV ÜSTÜ TAVUK DÖNER (522 kkal)",
+          "MENEKŞE SALATA (84 kkal)",
+          "AYRAN (60 kkal)",
+          "870 KKAL"
+        ],
+        "dinner": [
+          "DOMATES ÇORBA",
+          "İSVEÇ KÖFTE/SEBZE GARNİTÜR",
+          "BULGUR PİLAVI",
+          "HAYDARİ"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-17": {
+      "sks": {
+        "lunch": [
+          "ALACA ÇORBA (194 kkal)",
+          "İZMİR KÖFTE (712 kkal)",
+          "SADE PİRİNÇ PİLAVI (430 kkal)",
+          "MEYVE (80 kkal)",
+          "1416 KKAL"
+        ],
+        "dinner": [
+          "EZOGELİN ÇORBA",
+          "TAVUK TANTUNİ/LAVAŞ",
+          "ELMA DİLİM PATATES",
+          "AYRAN"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-18": {
+      "sks": {
+        "lunch": [
+          "ŞEHRİYE ÇORBA (161 kkal)",
+          "İSKENDER KEBAP (567 kkal)",
+          "ZEYTİNYAĞLI TAZE FASULYE (159 kkal)",
+          "TRİLEÇE (375 kkal)",
+          "1262 KKAL"
+        ],
+        "dinner": [
+          "SEBZE ÇORBA",
+          "ETLİ NOHUT",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI/TURŞU",
+          "TİRAMİSU"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-19": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "YEŞİL MERCİMEK ÇORBA",
+          "MİTİT KÖFTE",
+          "SOSLU MAKARNA",
+          "MEVSİM SALATA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-20": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "KIRMIZI MERCİMEK ÇORBA",
+          "ETLİ TAZE FASULYE",
+          "SADE PİRİNÇ PİLAVI",
+          "TRİLEÇE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-21": {
+      "sks": {
+        "lunch": [
+          "SEBZE ÇORBA(150 kkal)",
+          "ETLİ KURU FASULYE (410 kkal)",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI/TURŞU (440 kkal)",
+          "FRAMBUAZ SOSLU MUHALLEBİ(303 kkal)",
+          "1303 KKAL"
+        ],
+        "dinner": [
+          "TARHANA ÇORBA",
+          "ADANA KEBAP/BULGUR PİLAVI",
+          "MENEKŞE SALATA",
+          "AYRAN"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-22": {
+      "sks": {
+        "lunch": [
+          "KIRMIZI MERCİMEK ÇORBA (204 kkal)",
+          "SOSLU SEBZELİ TAVUK (521 kkal)",
+          "SOSLU MAKARNA (456 kkal)",
+          "PEMBE SULTAN (98 kkal)",
+          "1279 KKAL"
+        ],
+        "dinner": [
+          "ALACA ÇORBA",
+          "BOLONEZ SOSLU SPAGETTİ",
+          "YOĞURTLU ISPANAK KAVURMA",
+          "CEVİZLİ KADAYIF"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-23": {
+      "sks": {
+        "lunch": [
+          "ŞEHRİYE ÇORBA (161 kkal)",
+          "PİDELİ KÖFTE (512 kkal)",
+          "SEBZE BUKETİ (68 kkal)",
+          "ÇİKOLATALI BROWNİE (440 kkal)",
+          "1181 KKAL"
+        ],
+        "dinner": [
+          "YEŞİL MERCİMEK ÇORBA",
+          "PİLAV ÜSTÜ TAVUK DÖNER",
+          "MISIRLI AYSBERG SALATA",
+          "AYRAN"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-24": {
+      "sks": {
+        "lunch": [
+          "EZOGELİN ÇORBA (262 kkal)",
+          "ET TANTUNİ/LAVAŞ/TURŞU (599 kkal)",
+          "SADE PİRİNÇ PİLAVI (430 kkal)",
+          "AYRAN (60 kkal)",
+          "1351 KKAL"
+        ],
+        "dinner": [
+          "SEBZE ÇORBA",
+          "ETLİ KURU FASÜLYE",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI/TURŞU",
+          "İNCİR UYUTMA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-25": {
+      "sks": {
+        "lunch": [
+          "AKYURT TOYGA ÇORBA (256 kkal)",
+          "IZGARA TAVUK BİFTEK/PATATES SALATA (397 kkal)",
+          "CEVİZLİ ERİŞTE (412 kkal)",
+          "MEYVE (80 kkal)",
+          "1142 KKAL"
+        ],
+        "dinner": [
+          "KIRMIZI MERCİMEK ÇORBA",
+          "İSKENDER KEBAP",
+          "ZEYTİNYAĞLI TAZE FASÜLYE",
+          "MEYVE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-26": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "EZOGELİN ÇORBA",
+          "KÖRİLİ TAVUK",
+          "SOSLU SPAGETTİ",
+          "MENEKŞE SALATA"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-27": {
+      "sks": {
+        "lunch": [],
+        "dinner": [
+          "DOMATES ÇORBA",
+          "HAMBURGER/TURŞU",
+          "PATATES KROKET/KETÇAP-MAYONEZ",
+          "MEYVE"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-28": {
+      "sks": {
+        "lunch": [
+          "YEŞİL MERCİMEK ÇORBA (200 kkal)",
+          "KAJUN BAHARATLI TAVUK/KETÇAP-MAYONEZ (413 kkal)",
+          "SOSLU SPAGETTİ (456kkal)",
+          "COLESLAW (107 kkal)",
+          "1176 KKAL"
+        ],
+        "dinner": [
+          "YARMALI YOĞURT ÇORBA",
+          "ETLİ KURU FASÜLYE",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI/TURŞU",
+          "KAKAOLU PUDİNG"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-29": {
+      "sks": {
+        "lunch": [
+          "BEYPAZARI TARHANA ÇORBA (176 kkal)",
+          "ETLİ NOHUT (422 kkal)",
+          "BULGUR PİLAVI/TURŞU (378 kkal)",
+          "ÇİKOLATALI BROWNİE (440 kkal)",
+          "1416 KKAL"
+        ],
+        "dinner": [
+          "MAHLUTA ÇORBA",
+          "TAVUK TALEKS",
+          "SOSLU MAKARNA",
+          "HAVUÇ TARATOR"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
+      }
+    },
+    "2026-12-30": {
+      "sks": {
+        "lunch": [
+          "KIRMIZI MERCİMEK ÇORBA (204 kkal)",
+          "ORMAN KEBAP (732 kkal)",
+          "ŞEHRİYELİ PİRİNÇ PİLAVI (435 kkal)",
+          "MEYVE (80 kkal)",
+          "1451 KKAL"
+        ],
+        "dinner": [
+          "EZOGELİN ÇORBA",
+          "ETLİ TÜRLÜ",
+          "CEVİZLİ ERİŞTE",
+          "YOĞURT"
+        ]
       },
       "kyk": {
         "breakfast": [
@@ -1053,6 +1595,27 @@
           "16:00-22:30",
           "Her gün aynı saat"
         ]
+      }
+    },
+    "2026-12-31": {
+      "sks": {
+        "lunch": [
+          "MANTAR ÇORBA (136 kkal)",
+          "KEMİKSİZ TAVUK PİRZOLA/PATATES GARNİTÜR (756 kkal)",
+          "İÇ PİLAV (455 kkal)",
+          "LOVE BOMBING (365 kkal)",
+          "1712 KKAL"
+        ],
+        "dinner": [
+          "KIRMIZI MERCİMEK ÇORBA",
+          "ÇÖKERTME KEBAP",
+          "BAHAR PİLAVI",
+          "RED VELVET"
+        ]
+      },
+      "kyk": {
+        "breakfast": [],
+        "dinner": []
       }
     }
   }
