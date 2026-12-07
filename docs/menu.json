@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T07:53:53.881078+03:00",
+  "updated_at": "2026-12-07T08:05:51.721156+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1244,8 +1244,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Haşlanmış Yumurta 70 kcal",
+          "Salçalı Sosis",
+          "Sade Poğaça 292 kcal",
+          "Kaşar Peynir 140 kcal"
+        ],
+        "dinner": [
+          "Mercimek Çorbası 140 / 93 kcal Havuç Çorba",
+          "Tavuk Şiş + Elma Dilim Patates 434 / 240 kcal Kaşarlı Sebze Graten",
+          "Tereyağlı Pirinç Pilavı 242 kcal",
+          "Yeşil Salata 60 kcal"
+        ]
       }
     },
     "2026-12-11": {
