@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T08:05:51.721156+03:00",
+  "updated_at": "2026-12-08T07:56:23.152287+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1275,8 +1275,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Kaşarlı Omlet 215 kcal",
+          "Sosis Kızartma 330 kcal",
+          "Dereotlu Poğaça 292 kcal",
+          "Beyaz Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
+          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
+          "Salçalı Makarna 240 kcal",
+          "Mevsim Salata 60 kcal"
+        ]
       }
     },
     "2026-12-12": {
