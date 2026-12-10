@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T08:18:40.204461+03:00",
+  "updated_at": "2026-12-10T08:32:33.810458+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1277,15 +1277,15 @@
       "kyk": {
         "breakfast": [
           "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
+          "Simit 292 kcal",
+          "Haşlanmış Patates 119 kcal",
           "Beyaz Peynir 120 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Şehriye Çorbası 227 / 181 kcal Tutmaç Çorba",
+          "Hamburger 420 / 320 kcal Halep Dolma + Yoğurt",
+          "Patates Kızartması 300 kcal",
+          "Ayran 74 / 100 kcal Meyve Suyu"
         ]
       }
     },
@@ -1301,15 +1301,15 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Haşlanmış Yumurta 70 kcal",
+          "Peynirli 450 / 300 kcal Ispanaklı Börek",
+          "Domates Soslu Biber Kızartması",
+          "Krem Peynir 48 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
+          "Ezogelin Çorbası 114 / 169 kcal Kremalı Mantar Çorba",
+          "Tavuk Çökertme 330 / 380 / 160 kcal Et Çökertme Bamya Yemeği",
+          "Tereyağlı Makarna 350 kcal",
           "Mevsim Salata 60 kcal"
         ]
       }
@@ -1325,8 +1325,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Sucuklu Omlet",
+          "Patates Kroket 180 kcal",
+          "Mozaik Kek 250 kcal",
+          "Beyaz Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Domates Çorbası 75 / 128 kcal Toyga Çorba",
+          "Orman Kebabı 358 / 320 / 180 kcal Kuşbaşı Tavuk Tava Bezelye Yemeği",
+          "Tereyağlı Şehriyeli Pirinç Pilavı 260 kcal",
+          "Pembe Sultan 150 kcal"
+        ]
       }
     },
     "2026-12-14": {
