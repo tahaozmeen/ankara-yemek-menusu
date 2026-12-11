@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T08:32:33.810458+03:00",
+  "updated_at": "2026-12-11T08:26:29.291434+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1356,8 +1356,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Haşlanmış Yumurta 70 kcal",
+          "Sade Poğaça 292 kcal",
+          "Kaşar Peynir 140 kcal",
+          "Mevsim Sebzeleri Söğüş 20 kcal"
+        ],
+        "dinner": [
+          "Tarhana Çorbası 150 / 118 kcal Yayla Çorba",
+          "Çıtır Tavuk 600 / 290 kcal Ispanak Kavurma + Yoğurt",
+          "Penne Napoliten 240 kcal",
+          "Portakal 120 kcal"
+        ]
       }
     },
     "2026-12-15": {
