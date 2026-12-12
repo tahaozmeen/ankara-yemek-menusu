@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T08:26:29.291434+03:00",
+  "updated_at": "2026-12-12T08:10:37.798706+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1387,8 +1387,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Sade Omlet 115 kcal",
+          "Kaşarlı Milföy Börek 270 kcal",
+          "Patates Kızartması 300 kcal",
+          "Beyaz Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Ezogelin Çorbası 114 / 116 kcal Köz Biber Çorba",
+          "İzmir Köfte 260 / 320 / 96 kcal Kemikli Tavuk Pirzola Taze Fasulye Yemeği",
+          "Tereyağlı Bulgur Pilavı 280 kcal",
+          "Kuru Cacık 88 kcal"
+        ]
       }
     },
     "2026-12-16": {
