@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T08:29:48.191651+03:00",
+  "updated_at": "2026-12-16T07:35:21.948947+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1419,16 +1419,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
+          "Haşlanmış Yumurta 70 kcal",
           "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Simit 292 kcal",
+          "Yöresel Peynir 120 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Şehriye Çorbası 227 / 181 kcal Tutmaç Çorba",
+          "Haşlanmış Tavuk Fileto 220 / 430 kcal Patates Köftesi + Yoğurt",
+          "Tereyağlı Nohutlu Pirinç Pilavı 280 kcal",
+          "Tahinli Cevizli Kabak Tatlısı 300 kcal"
         ]
       }
     },
@@ -1450,16 +1450,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Peynirli Omlet 205 kcal",
+          "Karışık Pizza 280 kcal",
+          "Patates Salatası 140 kcal",
+          "Labne Peynir 38 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Ezogelin Çorbası 114 / 113 kcal Mısır Çorba",
+          "Soslu Pideli Köfte 280 / 160 kcal Pırasa Yemeği",
+          "Tereyağlı Erişte 340 kcal",
+          "Ayran 74 kcal"
         ]
       }
     },
@@ -1482,15 +1482,15 @@
       "kyk": {
         "breakfast": [
           "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Patates Salatası 140 kcal",
+          "Karışık Pizza 280 kcal",
+          "Krem Peynir 48 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Mercimek 348 / 227 kcal Terbiyeli Şehriye Çorba",
+          "Haşlanmış Tavuk Fileto 220 / 190 kcal Patlıcan Yemeği",
+          "Penne Napoliten 240 kcal",
+          "Baklava 285 / 300 kcal Kadayıf"
         ]
       }
     },
@@ -1505,8 +1505,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Peynirli Omlet 205 kcal",
+          "Patates Kavurması 180 kcal",
+          "Karışık Pizza 280 kcal",
+          "Yöresel Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Şehriye 227 / 115 kcal Etli Düğün Çorba",
+          "Körili Soslu Tavuk + Elma Dilim Patates 362 / 240 kcal Mücver",
+          "Tereyağlı Şehriyeli Pirinç Pilavı 260 kcal",
+          "Yoğurt 120 kcal"
+        ]
       }
     },
     "2026-12-20": {
