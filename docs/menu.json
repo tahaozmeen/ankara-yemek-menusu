@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:35:21.948947+03:00",
+  "updated_at": "2026-12-17T07:33:45.773770+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1481,16 +1481,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
-          "Patates Salatası 140 kcal",
-          "Karışık Pizza 280 kcal",
-          "Krem Peynir 48 kcal"
+          "Haşlanmış Yumurta 70 kcal",
+          "Dere Otlu Poğaça 292 kcal",
+          "Karışık Kızartma 300 kcal",
+          "Kaşar Peynir 140 kcal"
         ],
         "dinner": [
-          "Mercimek 348 / 227 kcal Terbiyeli Şehriye Çorba",
-          "Haşlanmış Tavuk Fileto 220 / 190 kcal Patlıcan Yemeği",
-          "Penne Napoliten 240 kcal",
-          "Baklava 285 / 300 kcal Kadayıf"
+          "Domates Çorbası 75 / 115 kcal Etli Düğün Çorba",
+          "Etsiz Nohut Tava 270 / 360 kcal Mücver + Yoğurt",
+          "Tereyağlı Pirinç Pilavı 242 kcal",
+          "Cevizli Baklava-Kadayıf 285 / 20 kcal Turşu"
         ]
       }
     },
@@ -1530,8 +1530,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Kaşarlı Omlet 215 kcal",
+          "Karışık Kızartma 300 kcal",
+          "Sade Poğaça 292 kcal",
+          "Labne Peynir 38 kcal"
+        ],
+        "dinner": [
+          "Ezogelin Çorba 114 / 128 kcal Toyga Çorba",
+          "Fırın Tavuk But 320 / 104 kcal Mevsim Türlü",
+          "Şehriyeli Bulgur Pilavı 280 kcal",
+          "Yeşil Salata 60 kcal"
+        ]
       }
     },
     "2026-12-21": {
