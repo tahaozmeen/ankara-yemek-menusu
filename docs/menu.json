@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:33:45.773770+03:00",
+  "updated_at": "2026-12-18T07:37:08.287049+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1506,16 +1506,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Peynirli Omlet 205 kcal",
-          "Patates Kavurması 180 kcal",
-          "Karışık Pizza 280 kcal",
-          "Yöresel Peynir 120 kcal"
+          "Sucuklu Omlet",
+          "Peynirli 450 / 300 kcal Ispanaklı Börek",
+          "Kaşar Peynir 140 kcal",
+          "Muz 105 kcal"
         ],
         "dinner": [
-          "Şehriye 227 / 115 kcal Etli Düğün Çorba",
-          "Körili Soslu Tavuk + Elma Dilim Patates 362 / 240 kcal Mücver",
-          "Tereyağlı Şehriyeli Pirinç Pilavı 260 kcal",
-          "Yoğurt 120 kcal"
+          "Tarhana Çorbası 150 / 227 kcal Terbiyeli Şehriye Çorba",
+          "Köri Soslu Tavuk + Elma Dilim Patates 362 / 160 kcal Mantar Sote",
+          "Salçalı Makarna 240 kcal",
+          "Mercimek Köftesi + Marul 240 kcal"
         ]
       }
     },
@@ -1531,16 +1531,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
+          "Sade Omlet 115 kcal",
           "Karışık Kızartma 300 kcal",
           "Sade Poğaça 292 kcal",
-          "Labne Peynir 38 kcal"
+          "Krem Peynir 48 kcal"
         ],
         "dinner": [
-          "Ezogelin Çorba 114 / 128 kcal Toyga Çorba",
-          "Fırın Tavuk But 320 / 104 kcal Mevsim Türlü",
-          "Şehriyeli Bulgur Pilavı 280 kcal",
-          "Yeşil Salata 60 kcal"
+          "Şehriye 227 / 169 kcal Kremalı Mantar Çorba",
+          "Tavuk Fajita + Lavaş 738 / 290 kcal Kabak Kalye + Yoğurt",
+          "Tereyağlı Makarna 350 kcal",
+          "Ayran 74 / 100 kcal Meyve Suyu"
         ]
       }
     },
@@ -1561,8 +1561,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Haşlanmış Yumurta 70 kcal",
+          "Domates Soslu Biber Kızartma 200 kcal",
+          "Dere Otlu Poğaça 292 kcal",
+          "Labne Peynir 38 kcal"
+        ],
+        "dinner": [
+          "Domates Çorba 75 / 113 kcal Mısır Çorba",
+          "Körili Soslu Tavuk + Elma Dilim Patates 362 / 200 kcal Kaşarlı Karnabahar Graten",
+          "Penne Napoliten 240 kcal",
+          "Havuç Tarator 150 kcal"
+        ]
       }
     },
     "2026-12-22": {
