@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T07:50:36.338286+03:00",
+  "updated_at": "2026-12-22T07:40:18.668219+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1624,16 +1624,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Menemen 148 kcal",
+          "Elmalı Kurabiye 72 kcal Tart",
+          "Simit 292 kcal",
+          "Krem Peynir 48 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Mercimek Çorbası 140 / 65 kcal Brokoli Çorba",
+          "Balık Çeşitleri + Elma Dilim Patates 282 / 472 / 340 kcal Tavuk Külbastı + Elma Dilim Patates Karışık Dolma + Yoğurt",
+          "İrmik Helvası 370 kcal",
+          "Yeşil Salata 60 kcal"
         ]
       }
     },
@@ -1655,16 +1655,16 @@
       },
       "kyk": {
         "breakfast": [
-          "Kaşarlı Omlet 215 kcal",
-          "Sosis Kızartma 330 kcal",
-          "Dereotlu Poğaça 292 kcal",
-          "Beyaz Peynir 120 kcal"
+          "Haşlanmış Yumurta 70 kcal",
+          "Peynirli 450 / 300 kcal Ispanaklı Börek",
+          "Patates Kroket 180 kcal",
+          "KaşarPeynir 140 kcal"
         ],
         "dinner": [
-          "Mercimek Çorbası 140 / 169 kcal Kremalı Mantar Çorbası",
-          "Kemikli Tavuk Pirzola + Elma Dilim Patates 392 / 362 / 160 kcal Et Fajita + Elma Dilim Patates Pırasa Yemeği",
-          "Salçalı Makarna 240 kcal",
-          "Mevsim Salata 60 kcal"
+          "Domates Çorbası 75 / 181 kcal Tutmaç Çorba",
+          "Izgara Köfte 334 / 362 / 330 kcal Tavuk Şiş Soslu Karışık Kızartma",
+          "Salçalı Bulgur Pilavı 250 kcal",
+          "Havuç Tarator 150 kcal"
         ]
       }
     },
@@ -1685,8 +1685,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Sade Omlet 115 kcal",
+          "Tepsi Kumpir 340 kcal",
+          "Pişi + Sürülebilir Çikolata 353 kcal",
+          "Yöresel Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Tarhana Çorbası 150 / 115 kcal Etli Düğün Çorba",
+          "Etsiz Kuru Fasulye Yemeği 193 / 240 kcal Kaşarlı Sebze Graten",
+          "Tereyağlı Şehriyeli Pirinç Pilavı 260 kcal",
+          "Yoğurt 120 / 120 kcal Portakallı Revani"
+        ]
       }
     },
     "2026-12-26": {
