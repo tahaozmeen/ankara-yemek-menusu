@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T07:40:18.668219+03:00",
+  "updated_at": "2026-12-23T07:41:38.914050+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1710,8 +1710,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Haşlanmış Yumurta 70 kcal",
+          "Sade Poğaça 292 kcal",
+          "Beyaz Peynir 120 kcal",
+          "Mevsim Sebzeleri Söğüş 20 kcal"
+        ],
+        "dinner": [
+          "Ezogelin Çorbası 114 / 169 kcal Kremalı Mantar Çorba",
+          "Soslu Pideli Tavuk Kavurma + Yoğurt 430 / 290 kcal Ispanak Kavurma + Yoğurt",
+          "Spagetti Napoliten 320 kcal",
+          "Mandalina 93 kcal"
+        ]
       }
     },
     "2026-12-27": {
