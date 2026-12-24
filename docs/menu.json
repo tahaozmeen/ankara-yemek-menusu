@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T07:41:38.914050+03:00",
+  "updated_at": "2026-12-24T07:42:49.071992+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1735,8 +1735,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Peynirli Omlet 205 kcal",
+          "Çikolatalı Milföy Börek 180 kcal",
+          "Patates Salatası 140 kcal",
+          "Kaşar Peynir 140 kcal"
+        ],
+        "dinner": [
+          "Mercimek Çorbası 140 / 227 kcal Terbiyeli Şehriye Çorba",
+          "Macar Gulaş 280 / 500 / 104 kcal Fırın Tavuk But + Fırın Sebze Mevsim Türlü",
+          "Tereyağlı Pirinç Pilavı 242 kcal",
+          "Mısırlı Havuçlu Aysberg Salata 60 kcal"
+        ]
       }
     },
     "2026-12-28": {
