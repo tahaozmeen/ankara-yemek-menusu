@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T07:42:49.071992+03:00",
+  "updated_at": "2026-12-25T07:44:01.585646+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1766,8 +1766,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Haşlanmış Yumurta 70 kcal",
+          "Sosis Kızartma 330 kcal",
+          "Pankek 244 kcal",
+          "Yöresel Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Domates Çorbası 75 / 93 kcal Havuç Çorba",
+          "Hamburger 420 / 200 kcal Kaşarlı Karnabahar Graten",
+          "Patates Kızartması 300 kcal",
+          "Ayran 74 / 100 kcal Meyve Suyu"
+        ]
       }
     },
     "2026-12-29": {
