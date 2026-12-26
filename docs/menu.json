@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T07:44:01.585646+03:00",
+  "updated_at": "2026-12-26T07:36:18.419882+03:00",
   "timezone": "Europe/Istanbul",
   "days": {
     "2016-01-04": {
@@ -1797,8 +1797,18 @@
         ]
       },
       "kyk": {
-        "breakfast": [],
-        "dinner": []
+        "breakfast": [
+          "Sucuklu Omlet",
+          "Dere Otlu Poğaça 292 kcal",
+          "Patates Kavurması 180 kcal",
+          "Beyaz Peynir 120 kcal"
+        ],
+        "dinner": [
+          "Şehriye Çorbası 227 / 115 kcal Etli Düğün Çorba",
+          "Etsiz Nohut Yemeği 338 / 194 kcal İmambayıldı",
+          "Garnitürlü Pirinç Pilavı 260 kcal",
+          "Cevizli Baklava-Kadayıf 285 / 20 kcal Turşu"
+        ]
       }
     },
     "2026-12-30": {
